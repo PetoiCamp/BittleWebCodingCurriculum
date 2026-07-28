@@ -1,0 +1,3 @@
+/bittle-x /bittle-x/ 301
+/bittle-x/ /index.html 200
+/bittle-x/* /:splat 200
