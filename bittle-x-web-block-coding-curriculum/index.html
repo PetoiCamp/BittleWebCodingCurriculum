@@ -1,0 +1,875 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Petoi Web-based Curriculum </title><meta name="data-notion-page-icon" content="🐶"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%90%B6%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="2dd7eabe-f824-8092-9672-cacbff5767ac" class="page sans" data-notion-page-icon="🐶"><header><img class="page-cover-image" src="https://images.unsplash.com/photo-1603732551658-5fabbafa84eb?ixlib=rb-4.1.0&amp;q=85&amp;fm=jpg&amp;crop=entropy&amp;cs=srgb" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon" data-emoji="🐶"></span></div><h1 class="page-title" dir="auto">Petoi Web-based Curriculum </h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="2dd7eabe-f824-813a-a2a1-fecf21125224" class="" dir="auto">Table of Contents</h1><nav id="2dd7eabe-f824-8144-8a73-cfa4f39e584f" class="block-color-gray table_of_contents" data-notion-highlight="gray" data-notion-toc="" dir="ltr"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-813a-a2a1-fecf21125224">Table of Contents</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-81f6-b8d8-d2303c2b0ba0">🐶 Intro: Making Robot Dogs</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-811d-ba56-e9a2c09f50de">🐶 Topic 0: Robot Dog Teacher’s Supplement: An Educator Guide to Bittle X</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8170-9594-c97cf9847a3d">Overview</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81e5-9972-dca7e1d0c121">8-Week Curriculum</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-811c-b54c-e2dd4181c555">🐶 Topic 1: How to set up Bittle X</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8185-bb7f-cd3f181aff43">Introduction</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8170-91c1-e0f980ae4a6e">Nybble Q vs Bittle X</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81b8-b865-c04da09be757">Bittle X</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81e8-b78e-d048c2091393">Introduction</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8189-b14a-dfa3eacddafe">Instruction Summary: How to Set Up Bittle X</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#2dd7eabe-f824-81d1-8dbc-d6f52955254c">1. Get your computer ready and upload the firmware to Bittle X.</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#2dd7eabe-f824-81f3-82e0-f648c5eba2af">What do I need?</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#2dd7eabe-f824-8107-8ff5-dfe784de737c">Tips</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#2dd7eabe-f824-8143-8783-d1dd6cef3065">2. Install the software</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#2dd7eabe-f824-81d0-a826-d5b738e816e3">3. Set up Petoi Web Coding Blocks Software</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#2dd7eabe-f824-8193-8503-d6078c593920">Instructions</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-812a-8337-fa38acbe573c">How to Troubleshoot Problems</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8122-a8d5-f594ac98f67c">Summary</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-81c5-a0d5-e7b516439e96">🐶 Topic 2: Intro to Robot Dogs</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-817f-ae5d-dabf616130ec">Vocabulary:</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81c2-85ff-dc1323ee9f84">How does Bittle X work?</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81a4-8e79-e2511cc43ea6">What’s Bittle X made of?</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-816b-b2d7-fb59db4d10a1">How do robots behave?</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8188-995c-f47f827144fc">Bittle Island</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8134-938b-ee32c125bfbe">Summary</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-8130-9a37-fff8ada8bbd0">🐶 Topic 3: Teach Bittle X a New Trick with Code Blocks</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8112-b716-eb06f91ee787">What You’ll Learn</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-810d-a812-c1eb50e09d13">Video tutorial</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-810f-afec-f21324e943e6">Introduction</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8153-8cbc-dbdcfa8505bc"><strong><span style="border-bottom:0.05em solid">Projects</span></strong></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#2dd7eabe-f824-8195-a670-d2fe8f6d0769">✨  Project 3.1: Singing Bittle X - Train Bittle X to show a personality through moods, movements, and singing</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#2dd7eabe-f824-8159-bdc8-d4974d7f95db">✨ Project 3.2: Dance Choreography - Train Bittle X to Do a Dance</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#2dd7eabe-f824-8176-acf3-dd6d6a1e0046">✨ Project 3.3: Make Bittle X Do Random Skills</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#2dd7eabe-f824-816a-ba3e-e7533d97db9c">Summary</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-818e-b345-f7da803164ca">🐶 Topic 4: Teach Bittle X More Motion</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81f3-b2b9-d67568386658">What You’ll Learn</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8158-8e0b-dc671671db26">Video Tutorial with Petoi Coding Blocks to Illustrate the Workflow Tutorial</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8163-902d-e29008f6d60c">Introduction</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81ca-a4af-c3895b26b361">Explanation of Joints and Joint Blocks</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8172-a2e2-d16226d5a81d">✨  Project 4.1: Move Bittle X’s Head and Joints with Loops</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81c9-88e3-dab74bb6947e">✨  Project 4.2: Obstacle Course - Make Bittle walk around objects in a simple obstacle course.</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-814a-bce6-e93e74dd14bc">Summary</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-81e9-95a1-f1eddde39bb5">🐶 Topic 4.5. - Teach Bittle X a New Trick Revisited -  with Skill Composer</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8126-850c-c42aba108a76">What You’ll Learn</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8178-a6da-e9e46361f67b">Introduction: Skill Composer</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8156-b7a4-caf159d250f7">✨ Project: Dance Choreography with Skill Composer - Train Bittle X to do a dance from basic movements</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#2dd7eabe-f824-81f9-89a2-e8a6332a2392">Summary</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-8176-9c5b-ee560741dead">🐶 Projects with Sensors! An Introduction</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81f3-84b3-ff5975c0c920">Introduction</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-8191-a6cb-c7a66fb14279">🐶  Topic 5: PIR Sensor (Motion Detection)</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81cf-8227-fe412e12c5c6">What You’ll Learn</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8150-8678-cfff550b5bbe">Video Tutorial with Petoi Coding Blocks to Illustrate the Workflow Tutorial</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81cf-a3e5-fdb666e3c5b3">✨  Project: Sleepy Guard: Bittle X sleeps soundly until it senses motion. Then it sits up and barks</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8139-a776-e8f073641793">Summary</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81bf-aa99-e272b97094ea">More Project Ideas</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-815d-a0b0-edde59e381e4">🐶 Topic 6: Bone Touch Sensor</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8111-9773-f524b0bfa71a">What You’ll Learn</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-811f-a62d-f39f6661e3bf">Video Tutorial with Petoi Coding Blocks to Illustrate the Workflow</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81bd-a3ec-c0279c05c80b">Introduction</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81d5-a320-ed6bed74fe88">✨  Project: Don’t Take My Bone - Bittle X reacts by walking backwards</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8111-bd5d-d34b828cdbf1">Summary</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-812d-8528-da662a660abb">More Project Ideas</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-81b9-8241-e0f5472e4fd3">🐶 Topic 7: Light Sensor</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81d2-83d0-e9c012345fa8">What You’ll Learn</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-818b-8123-c6bf54c85b5f">Introduction</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8183-b2d0-f33bfe584e1c">✨  Project: Follow the Light - Bittle X does not move until it sees a light shining on it, and then it follows the direction of the light</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81a1-b551-e7cc631af211">Summary</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8114-9f67-d6be282ab59b">More Project Ideas</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-81a6-9563-e0ad59f32616">🐶 Topic 8: IR Sensor (Distance Detection)</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8181-a847-f3bbdd89b0e4">What You’ll Learn</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81f3-ae4c-fb73dc9ea801">Introduction</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-817f-a6d9-efd7c794c768">✨  Project: Personal Space - Bittle X automatically makes a sound or keeps a distance from people when someone gets too close.</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8162-a935-e03f6a5c5f75">Summary</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8147-80a0-f02ecdd402fa">More Project Ideas</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-81c0-b234-e27c579195f4">🐶 Topic 9: Gesture Sensor</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81fd-a33b-dbb9683abfa3">What You’ll Learn</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8142-a84a-d422eed1c24f">Video Tutorial with Petoi Coding Blocks to Illustrate the Workflow</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-817c-b831-ecb89f6a60cf">Introduction</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-819f-9eed-eeeee22add83">✨  Project: Bark Patrol</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-81ce-8471-ec6527ebe5e8">Summary</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8116-bd8c-e6064a7e84d5">More Project Ideas</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-813b-81e5-c300fec79a4d">🐶 Topic 10: Challenges for Student Projects</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#2dd7eabe-f824-8127-8b42-df827f849040">Student Project Ideas:</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#2dd7eabe-f824-8139-8ba3-e320f587883b"><strong>Beginner Projects</strong></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#2dd7eabe-f824-8168-9e69-fce223a10264"><strong>Medium Projects</strong></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#2dd7eabe-f824-81b9-941c-ca4b02974154"><strong>Advanced Projects</strong></a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-815f-9fa3-f38e80c5ea06">Archive</a></div></nav><p id="2dd7eabe-f824-81c6-bf5c-eb2c2a1f7122" class="" dir="auto">
+</p><h1 id="2dd7eabe-f824-81f6-b8d8-d2303c2b0ba0" class="" dir="auto">🐶 Intro: Making Robot Dogs</h1><p id="2dd7eabe-f824-81d5-8e39-c67ca992f9b3" class="" dir="auto">This guide by Petoi covers all-in-one lessons for robot dogs using Bittle X. These topics go from the initial setup of the robot dog, to getting started with Petoi Web Coding Blocks, and finally to sensors for Bittle X —all through hands-on projects and lessons.</p><p id="2dd7eabe-f824-81f1-ab88-c4626d8a8ca4" class="" dir="auto">These lessons are aligned with California Computer Science Standards as well as robotics standards. They can also be used in cross-cutting topics such as Math. The lessons and projects specify the standards that the projects relate to. For more information on California Computer Science standards, see here: <a href="https://www.cde.ca.gov/be/st/ss/documents/csstandards.pdf">https://www.cde.ca.gov/be/st/ss/documents/csstandards.pdf</a></p><p id="3657eabe-f824-8041-9156-d60b0a4db6d6" class="" dir="auto">Note that this curriculum doesn’t cover the assembly process. </p><p id="36a7eabe-f824-8067-8034-fab87af9d4a2" class="" dir="auto">🐾 <strong>Using Bittle X V2?</strong></p><p id="36a7eabe-f824-80c4-ae53-c0b53cf2414f" class="" dir="auto">This curriculum was built for the original Bittle X. If your robot has <strong>BiBoard V1</strong> (check the label on the board — the Grove connectors are on the top surface), you have a Bittle X V2. Follow the <a href="https://guide.petoi.com/product/bittle-x-v2">Bittle X V2 User Manual</a> for hardware-specific steps. Callouts like this one throughout the curriculum will point you to the right V2 page wherever things differ.</p><h1 id="2dd7eabe-f824-811d-ba56-e9a2c09f50de" class="" dir="auto">🐶 Topic 0: Robot Dog Teacher’s Supplement: An Educator Guide to Bittle X</h1><h2 id="2dd7eabe-f824-8170-9594-c97cf9847a3d" class="" dir="auto">Overview</h2><p id="2dd7eabe-f824-8123-8296-cf95204af2ab" class="" dir="auto">The intention of this curriculum is to develop foundational programming and robotics skills in students in upper elementary through high school classrooms. The lessons are intended to be approachable for students and educators who are not yet confident in their robotics knowledge, while providing opportunities to challenge those who have programming skills to engage more deeply with the Bittle X system.</p><p id="2dd7eabe-f824-81b0-90b8-f7afb74af130" class="" dir="auto">There are more extensive, in-depth supplemental materials provided through Petoi if you are interested in more background and technical details regarding the robots you will be using. This curriculum has been written to be streamlined for educators so that it is easy to implement within the classroom, regardless of past programming experience.</p><p id="2dd7eabe-f824-814a-b7ce-c932a053e04f" class="" dir="auto">Each lesson in the course builds on the knowledge and skills built thus far, and aims to provide as many hands-on learning opportunities as possible. Lesson plans, lab instructions, and this teacher guide that highlights key content knowledge will all be provided. This teacher guide will have instructional notes, key vocabulary to teach explicitly, and the standards addressed in the lessons. Individual projects will have a discrete chart showing the most applicable standards. If you would like a complete list of standards that can be addressed through use of the curriculum that is available at the end of the overview. Currently, the standards being used in the development of the course are from the California Department of Education. </p><p id="2dd7eabe-f824-81a6-99fa-d87b39b99725" class="" dir="auto">The lessons will provide the information needed to conduct the labs that are assigned. You can check out <a href="https://docs.petoi.com/">https://guide.petoi.com/</a> if you are interested in more detailed information about Petoi, Bittle X dogs, or Nybble Q cats. These documents will help clarify any questions you may have, and will provide in-depth guidance about the systems.</p><p id="2dd7eabe-f824-8155-9add-f22248d140be" class="" dir="auto">Before beginning the lessons, please set up, or walk students through the setup, for the Petoi Web Coding Blocks that they will be using for the lessons. A guide for setup is in the Topic 1 section of the curriculum. It is a lengthy process, and should be done ahead of time in order to access the lab activities without delays.</p><figure id="2dd7eabe-f824-8148-88e9-fac581cb56b5" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Standards%20List%202dd7eabef824814888e9fac581cb56b5.html" data-notion-page-id="2dd7eabe-f824-8148-88e9-fac581cb56b5" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec">Standards List </a></figure><p id="2dd7eabe-f824-8132-81fa-c57768ba281d" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81b9-9fee-fc331182fc1d" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Grade Span Notes: </span></strong></p><p id="2dd7eabe-f824-8178-a172-e1cd5b74c8aa" class="" dir="auto"><strong>Middle School:</strong></p><p id="2dd7eabe-f824-8173-bfba-e83849a4e308" class="" dir="auto">Exit ticket: Have the students write down a portion of their code on an index card. Make sure to include what the desired task will look like if programmed properly (i.e., Bittle X will walk in a circle one time).</p><p id="2dd7eabe-f824-819e-9e5e-c584f593ad96" class="" dir="auto">Warm up for the next class: recreate the code written on another student’s exit ticket. When each student has demonstrated that they have correctly recreated that code, then they can move on to the lab portion. </p><p id="2dd7eabe-f824-8138-90ce-ffbc580f418a" class="" dir="auto"><strong>High School:</strong></p><p id="2dd7eabe-f824-8120-bfe5-d21f3657c4f8" class="" dir="auto">Maintain a debugging log as students move through the projects. Occasionally, have students simplify the steps to develop systematic troubleshooting strategies. As they develop more comprehensive guides, have them utilize each other’s systems to see if there are variations that might be more useful in their own strategies. </p><p id="2dd7eabe-f824-81f6-87eb-dde05904d498" class="" dir="auto">
+</p><h2 id="2dd7eabe-f824-81e5-9972-dca7e1d0c121" class="" dir="auto">8-Week Curriculum</h2><table id="2dd7eabe-f824-81ca-bba6-fa8990b2d92e" class="simple-table" dir="ltr"><tbody><tr id="2dd7eabe-f824-8194-9fba-d541954b0f77" dir="ltr"><td id="NGee" class="" style="width:120.00000762939453px">Week</td><td id="jZwM" class="" style="width:475.00000762939453px">Lesson</td></tr><tr id="2dd7eabe-f824-81c8-b4f4-d0828ed5e59d" dir="ltr"><td id="NGee" class="" style="width:120.00000762939453px">1</td><td id="jZwM" class="" style="width:475.00000762939453px">Intro to Petoi, Hardware, and OpenCat + Quadrupeds<br/>Basic Coding </td></tr><tr id="2dd7eabe-f824-81dc-9fa9-fe7551ff61ba" dir="ltr"><td id="NGee" class="" style="width:120.00000762939453px">2</td><td id="jZwM" class="" style="width:475.00000762939453px">Basic Blocks</td></tr><tr id="2dd7eabe-f824-81a3-81b7-ed6f8b6d0653" dir="ltr"><td id="NGee" class="" style="width:120.00000762939453px">3</td><td id="jZwM" class="" style="width:475.00000762939453px">PIR Sensor - Single digital switch</td></tr><tr id="2dd7eabe-f824-8163-a0b5-e282deebba12" dir="ltr"><td id="NGee" class="" style="width:120.00000762939453px">4</td><td id="jZwM" class="" style="width:475.00000762939453px">Touch sensor - Multiple digital switches</td></tr><tr id="2dd7eabe-f824-813d-ac00-f1f018355f7f" dir="ltr"><td id="NGee" class="" style="width:120.00000762939453px">5</td><td id="jZwM" class="" style="width:475.00000762939453px">Light sensor - Multiple analog switches</td></tr><tr id="2dd7eabe-f824-8113-832d-cdd69f9e6913" dir="ltr"><td id="NGee" class="" style="width:120.00000762939453px">6</td><td id="jZwM" class="" style="width:475.00000762939453px">IR Sensor - Multiple analog switches</td></tr><tr id="2dd7eabe-f824-8195-b746-ec5d1dccd739" dir="ltr"><td id="NGee" class="" style="width:120.00000762939453px">7</td><td id="jZwM" class="" style="width:475.00000762939453px">Gesture Sensor <br/>Movement editor - Multi-joint movements</td></tr><tr id="2dd7eabe-f824-8146-80e7-edb7387564a3" dir="ltr"><td id="NGee" class="" style="width:120.00000762939453px">8</td><td id="jZwM" class="" style="width:475.00000762939453px">Final Projects</td></tr></tbody></table><p id="2dd7eabe-f824-8170-8bec-e610e3bff4f9" class="" dir="auto">
+</p><blockquote id="2dd7eabe-f824-8166-8fca-f73f9ac4d125" class="" dir="auto"><strong>What can you create with Petoi Coding Blocks?</strong></blockquote><blockquote id="2dd7eabe-f824-81e9-a862-ee8bef78e62f" class="" dir="auto">Make your robot dance and sing</blockquote><blockquote id="2dd7eabe-f824-8159-8c89-ce67cc15791d" class="" dir="auto">Create custom behaviors</blockquote><blockquote id="2dd7eabe-f824-81c5-afc9-df165c604d7a" class="" dir="auto">Build interactive responses</blockquote><blockquote id="2dd7eabe-f824-8153-952e-c0834375f5bb" class="" dir="auto">The best part? You&#x27;re actually learning real robotics coding while having fun. Every drag and drop teaches you the same coding principles and foundations that advanced roboticists use daily.</blockquote><h1 id="2dd7eabe-f824-811c-b54c-e2dd4181c555" class="" dir="auto">🐶 Topic 1: How to set up Bittle X</h1><figure id="2dd7eabe-f824-819a-a203-c35163a0b0bf" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_3.32.55_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_3.32.55_PM.png"><img style="width:593.9757080078125px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_3.32.55_PM.png"/></a></figure><h3 id="2dd7eabe-f824-8185-bb7f-cd3f181aff43" class="" dir="auto">Introduction</h3><p id="2dd7eabe-f824-819d-8995-c59b615a3dd0" class="" dir="auto">In this lesson, we will:<div class="indented"><ul id="2dd7eabe-f824-8138-ae94-dec23d46fe87" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Learn the difference between Nybble Q and Bittle X</li></ul><ul id="2dd7eabe-f824-811b-a73f-f61b177b128d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Learn the parts of Bittle X</li></ul><ul id="2dd7eabe-f824-81a2-af90-f82d4de9ec3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Set up Bittle X’s hardware and software so that we can start using it for coding</li></ul><ul id="2dd7eabe-f824-81a5-bc8c-e743ed0adec8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Learn troubleshooting techniques</li></ul></div></p><p id="2dd7eabe-f824-81df-a8f0-dc52a6a0b69f" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-8170-91c1-e0f980ae4a6e" class="" dir="auto">Nybble Q vs Bittle X</h3><p id="2dd7eabe-f824-8147-a379-dabf1f74b919" class="" dir="auto">If you have explored with the Nybble Q cat from Petoi you will notice many similarities between the two products. The programming process will be roughly similar, but due to differences in design, the available tasks will vary.  Nybble Q has 2 more servos on its tail and neck, which increases the range of expressive movement. Bittle X is lighter and more compact without the additional components, and can therefore do additional tasks such as flips. </p><p id="2dd7eabe-f824-818a-9bfe-d2526f29d0b9" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81b1-ace6-dffdb080ca45" class="" dir="auto">Nybble Q:</p><figure id="3657eabe-f824-80a5-bb93-f62c7161bac7" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/image.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/image.png"><img style="width:703.984375px" src="Petoi%20Web-based%20Curriculum/image.png"/></a></figure><p id="2dd7eabe-f824-81fe-924a-ed50a7bbbba5" class="" dir="auto">Nybble Q documentation can be found here:</p><p id="3657eabe-f824-8013-879a-c22106b57f6e" class="" dir="auto"><a href="https://nybble-q.petoi.com/">https://nybble-q.petoi.com/</a></p><p id="2dd7eabe-f824-8130-a0cb-ebc9361e23be" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-81b8-b865-c04da09be757" class="" dir="auto">Bittle X</h3><p id="2dd7eabe-f824-8156-9b1e-d71dc178dea2" class="" dir="auto">Bittle X is the robot dog that we will be using in these lessons.</p><figure id="2dd7eabe-f824-8196-924e-f955fc99c9b8" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/image%201.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/image%201.png"><img style="width:709.96533203125px" src="Petoi%20Web-based%20Curriculum/image%201.png"/></a></figure><p id="2dd7eabe-f824-8155-a7f6-c1cf11e6285c" class="" dir="auto">
+</p><h2 id="2dd7eabe-f824-81e8-b78e-d048c2091393" class="" dir="auto">Introduction</h2><p id="2dd7eabe-f824-81b8-94ba-df7ba262f4f1" class="" dir="auto">This lesson shows how to set up Bittle X so that you can start doing the coding projects.</p><p id="2dd7eabe-f824-812d-b23b-c28c6e206e51" class="" dir="auto">Setting up Bittle X involves uploading the most recent firmware and making sure that the robot dog is successfully connected to your computer.</p><p id="2dd7eabe-f824-81e5-9e61-f3e7d1cc1322" class="" dir="auto">
+</p><h2 id="2dd7eabe-f824-8189-b14a-dfa3eacddafe" class="" dir="auto">Instruction Summary: How to Set Up Bittle X</h2><h3 id="2dd7eabe-f824-81d1-8dbc-d6f52955254c" class="" dir="auto">1. Get your computer ready and upload the firmware to Bittle X.</h3><p id="2dd7eabe-f824-81d0-b388-d9ce0b926991" class="" dir="auto">What are the computer requirements?</p><p id="2dd7eabe-f824-8143-a7b0-f8944bbe0afa" class="" dir="auto">You can use any of the computers on the list. Here are our tips:</p><h3 id="2dd7eabe-f824-81f3-82e0-f648c5eba2af" class="" dir="auto">What do I need?</h3><table id="2dd7eabe-f824-8152-ad01-f5d38a2f8f37" class="simple-table" dir="ltr"><tbody><tr id="2dd7eabe-f824-8163-ad91-ec9a16b489e6" dir="ltr"><td id="kI\S" class="" style="width:236.33333333333334px">Tools</td><td id="o;e`" class="" style="width:599.3194580078125px">Notes</td></tr><tr id="2dd7eabe-f824-8152-b926-e273ff24fe09" dir="ltr"><td id="kI\S" class="" style="width:236.33333333333334px">A Windows/Mac/Linux Computer<br/>Or a Chromebook*</td><td id="o;e`" class="" style="width:599.3194580078125px">Download <a href="https://docs.petoi.com/desktop-app/introduction">Petoi Desktop APP</a><br/>*A Windows or Mac/Linux is required to use the Petoi Desktop App to update the firmware. After that, a chromebook can be used.<br/></td></tr><tr id="2dd7eabe-f824-81e9-a1d4-ee1bef7b49f6" dir="ltr"><td id="kI\S" class="" style="width:236.33333333333334px">USB cable (included in the kit)</td><td id="o;e`" class="" style="width:599.3194580078125px">**Note: Using a different cable that doesn’t allow data transfer might not allow code uploads to Bittle X ☠️ <br/><br/>The data transmission port is on the BiBoard. It is used for <a href="https://docs.petoi.com/upload-firmware">uploading firmware</a> and a proper connection to the computer for transferring data.<br/><br/>The <a href="https://docs.petoi.com/technical-support/battery#charging">charging</a> port is on the battery; a 5V 1A output should be enough.</td></tr><tr id="2dd7eabe-f824-8123-a5d4-dad265beedbc" dir="ltr"><td id="kI\S" class="" style="width:236.33333333333334px">A smartphone(Android/iOS)</td><td id="o;e`" class="" style="width:599.3194580078125px">Download <a href="https://docs.petoi.com/mobile-app/app-guide">mobile app</a> (Optional)</td></tr></tbody></table><blockquote id="cb04861a-59f8-47e2-bbe3-fae36b5eb14a" class="" dir="auto">🐾 <strong>Using Bittle X V2?</strong><br/>Your box does not include an IR remote — BiBoard V1 does not support infrared control. You&#x27;ll also find a flexible touch sensor (FPC) attached inside the back cover; this is normal and doesn&#x27;t need to be removed. See the full <a href="https://guide.petoi.com/product/bittle-x-v2/quick-start-guide/unboxing">V2 Unboxing guide</a> for your complete parts list.</blockquote><h3 id="2dd7eabe-f824-8107-8ff5-dfe784de737c" class="" dir="auto">Tips</h3><p id="2dd7eabe-f824-816c-af12-e612a86ac839" class="" dir="auto"><strong>Bluetooth Connections</strong></p><p id="2dd7eabe-f824-816b-b05c-f2f792ca42bd" class="" dir="auto">For Bluetooth connections to Bittle X, we noticed that Windows has an easier time with Bluetooth connections compared to Mac. </p><p id="2dd7eabe-f824-813a-bc7f-dfcd6cbd2cb0" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81be-a182-e69f00589e3f" class="" dir="auto"><strong>Chromebooks</strong></p><p id="2dd7eabe-f824-8190-8f9e-c41bd5b9c08f" class="" dir="auto">For Chromebooks, Petoi Web Coding Blocks can run in the browser. However, the firmware will need to be updated by a separate computer, such as a Windows or Mac, since the Petoi Desktop App cannot be installed on a Chromebook.</p><p id="3657eabe-f824-80be-889b-efd8ac40cfeb" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-8143-8783-d1dd6cef3065" class="" dir="auto">2. Install the software</h3><p id="2dd7eabe-f824-8139-814e-ccfca48f7d7a" class="" dir="auto">Follow this <a href="https://docs.petoi.com/desktop-app/introduction">step-by-step guide</a> to set up the Petoi Desktop App and the software required for your Bittle X. </p><ul id="3657eabe-f824-8000-b153-fa1a11ad2536" class="bulleted-list" dir="auto"><li style="list-style-type:disc">For Bittle X V2, follow <a href="https://guide.petoi.com/desktop-app/introduction">this guide</a>.</li></ul><p id="3657eabe-f824-8093-b6e1-c5570252e836" class="" dir="auto">See the figure below:</p><figure id="2dd7eabe-f824-8124-93c7-f9db63985d56" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Frame_2047.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Frame_2047.png"><img style="width:709.9479370117188px" src="Petoi%20Web-based%20Curriculum/Frame_2047.png"/></a></figure><figure id="2dd7eabe-f824-81eb-bedd-deb30559a753" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Frame_2044.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Frame_2044.png"><img style="width:358.9757080078125px" src="Petoi%20Web-based%20Curriculum/Frame_2044.png"/></a></figure><p id="2dd7eabe-f824-81a5-bf9b-eb7b93a84a18" class="" dir="auto">
+</p><ul id="2dd7eabe-f824-81f8-ac5c-f8f1d54b6d8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>For joint calibration:</strong> You may not need to calibrate the joints, depending on if the Bittle X you received is calibrated or not (if it moves properly). If it is not calibrated, go through the calibration steps either via the Phone app or the desktop app.</li></ul><ul id="2dd7eabe-f824-81b9-bb4a-ef57b6928fc2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>For </strong><strong><a href="https://docs.petoi.com/desktop-app/firmware-uploader">the Firmware Uploader</a></strong><strong>,</strong> choose the board for your model. <ul id="2dd7eabe-f824-8185-81f2-e28579f99fc0" class="bulleted-list" dir="auto"><li style="list-style-type:circle">What board do I have?  Check out <a href="https://docs.petoi.com/biboard/biboard-v0">the BiBoard V0 guide</a> and <a href="https://docs.petoi.com/biboard/biboard-v1-guide">the BiBoard V1 guide</a>. Look at the different boards and see which one matches yours.</li></ul><ul id="3657eabe-f824-802c-ba40-eeb11b1ba018" class="bulleted-list" dir="auto"><li style="list-style-type:circle">For  Bittle X V2, you can follow <a href="https://guide.petoi.com/petoi-web-coding-blocks/upload-firmware-using-petoi-desktop-app">this Firmware Uploader guide</a> and choose BiBoard V1</li></ul></li></ul><p id="3657eabe-f824-8034-9ea4-ecfb41b7f045" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-81d0-a826-d5b738e816e3" class="" dir="auto">3. Set up Petoi Web Coding Blocks Software</h3><h3 id="2dd7eabe-f824-8193-8503-d6078c593920" class="" dir="auto">Instructions</h3><ul id="3657eabe-f824-8048-80e6-e9daab75c621" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://docs.petoi.com/web-block-base-programming/petoi-web-coding-blocks">Bittle X</a></li></ul><ul id="3657eabe-f824-80c8-8bee-e97d8ec1dc54" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://guide.petoi.com/petoi-web-coding-blocks/get-started-create-your-first-block-program">Bittle X V2</a></li></ul><p id="3657eabe-f824-807a-a2c2-e415c1d4b9c4" class="" dir="auto">The Web-based block coding software run in a Chrome browser. You will need to connect to Bittle X either by Bluetooth, wired connection, or Wi-fi connection (Your Bittle X and your computer need to be on the same wifi or hotspot). </p><p id="2dd7eabe-f824-81a8-9848-ec8ced38cfd2" class="" dir="auto">
+</p><h2 id="2dd7eabe-f824-812a-8337-fa38acbe573c" class="" dir="auto">How to Troubleshoot Problems</h2><p id="2dd7eabe-f824-8165-bba9-c0e00394a646" class="" dir="auto">Complete Documentation on how to set up:</p><p id="2dd7eabe-f824-81c4-81ea-e4301e3d7cb0" class="" dir="auto"><a href="https://bittle-x.petoi.com/">https://bittle-x.petoi.com/</a></p><ul id="3657eabe-f824-808c-a2c3-f9ff0c10ae8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://docs.petoi.com/faq-frequently-asked-questions">https://docs.petoi.com/faq-frequently-asked-questions</a></li></ul><p id="3657eabe-f824-807d-99fd-eee4e7b157d2" class="" dir="auto"><a href="https://guide.petoi.com/product/bittle-x-v2">https://guide.petoi.com/product/bittle-x-v2</a></p><ul id="3657eabe-f824-8019-bd4f-fb4128fec639" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://guide.petoi.com/faq-frequently-asked-questions">https://guide.petoi.com/faq-frequently-asked-questions</a></li></ul><p id="2dd7eabe-f824-818a-adf6-e14cd4834831" class="" dir="auto">
+</p><h2 id="2dd7eabe-f824-8122-a8d5-f594ac98f67c" class="" dir="auto">Summary</h2><ul id="2dd7eabe-f824-81c2-8a56-e686262346cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In this lesson, we learned how to set up Bittle X.</li></ul><ul id="2dd7eabe-f824-813d-8256-e83b4b279353" class="bulleted-list" dir="auto"><li style="list-style-type:disc">We saw the differences between Nybble Q and Bittle X.</li></ul><ul id="2dd7eabe-f824-81c8-991f-ff66d9a3f52b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">We learned how to troubleshoot</li></ul><p id="3657eabe-f824-80bf-b276-c70cc88e21c4" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81d3-8ccb-ec0edd52c797" class="" dir="auto">
+</p><hr id="2dd7eabe-f824-816e-ac70-c14864a0d38b" dir="auto"/><p id="2dd7eabe-f824-8171-b597-fbdea1d54948" class="" dir="auto">
+</p><h1 id="2dd7eabe-f824-81c5-a0d5-e7b516439e96" class="" dir="auto">🐶 Topic 2: Intro to Robot Dogs</h1><figure id="2dd7eabe-f824-81ee-8003-efc61a9e5fa9" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.32.53_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.32.53_PM.png"><img style="width:457.951416015625px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.32.53_PM.png"/></a></figure><p id="2dd7eabe-f824-81d7-94b5-c25e25c0f4fd" class="" dir="auto"><em>Can be taught as the first portion of a 2-hour lesson, with Topic 3 as the remainder of the lesson</em></p><ul id="2dd7eabe-f824-8101-93c3-ec82b3cac5a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://docs.google.com/presentation/d/1K9mEJZsuXYbi8CnnwWX9gdsvVfsHIcad/edit?usp=sharing&amp;ouid=114620051811618269127&amp;rtpof=true&amp;sd=true">Slides</a> with easy “what is this” information about robots in general and Bittle X specifically </li></ul><ul id="2dd7eabe-f824-81a5-b8c8-d0994a541199" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://drive.google.com/drive/u/3/folders/1OU5LT47dbgWb5Av9Z4Qurq1GKlZyxNeD">Drive</a> to download files</li></ul><h3 id="2dd7eabe-f824-817f-ae5d-dabf616130ec" class="" dir="auto">Vocabulary:</h3><ul id="2dd7eabe-f824-8123-bc09-f84a8d6337d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Coding Blocks</span></strong>: Preprogrammed blocks that are linked together to create commands. They replace text-based code with visuals and allow users to chain together commands by dragging and dropping blocks to form a chain.</li></ul><ul id="2dd7eabe-f824-8104-a8c1-cab44d067690" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Servo</span></strong>: A highly specialized motor designed for precise control of rotary or linear motion. It allows for delicate and highly calibrated movements. </li></ul><ul id="2dd7eabe-f824-8145-a9c5-c4ccdb7dd6d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Hardware</span></strong>: The physical components of a computer or robot<ul id="2dd7eabe-f824-81e0-bd93-fc3514e2b54b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The hardware on a Bittle X dog includes<ul id="2dd7eabe-f824-81a6-ae8a-ef9be7d3bee1" class="bulleted-list" dir="auto"><li style="list-style-type:square">9 servos controlling its joints, to allow it to perform tasks and tricks.</li></ul><ul id="2dd7eabe-f824-81e7-b53f-da1719f443f2" class="bulleted-list" dir="auto"><li style="list-style-type:square">A movable jaw joint</li></ul><ul id="2dd7eabe-f824-81b2-b3de-e9b9942f7976" class="bulleted-list" dir="auto"><li style="list-style-type:square">A main controller board</li></ul><ul id="2dd7eabe-f824-81f3-9a92-e93e0a641d6d" class="bulleted-list" dir="auto"><li style="list-style-type:square">Wireless connection</li></ul></li></ul></li></ul><ul id="2dd7eabe-f824-81d2-ad99-c4826dd9e753" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Software</span></strong>: a set of instructions, data, or programs used to operate computers </li></ul><ul id="2dd7eabe-f824-81b7-89fa-fdb400e9f57a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Firmware</span></strong>: Firmware is a type of software program embedded into hardware devices to help them function smoothly. You can think of it like permanent software.</li></ul><h3 id="2dd7eabe-f824-81c2-85ff-dc1323ee9f84" class="" dir="auto">How does Bittle X work?</h3><p id="2dd7eabe-f824-813a-9364-dc742ca21bfe" class="" dir="auto">In this course, we use Bittle X, a bionic robot that mimics the shape and movements of a real dog. It adopts the joints of legged animals to reproduce realistic movements. The soft and elastic materials and spring-loaded legs can protect the servos from damage by heavy shocks. </p><figure id="2dd7eabe-f824-819c-a84c-ff15c8ba7704" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.33.37_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.33.37_PM.png"><img style="width:255.97222900390625px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.33.37_PM.png"/></a></figure><figure id="2dd7eabe-f824-8141-9937-cb894bd622ae" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/image%202.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/image%202.png"><img style="width:240px" src="Petoi%20Web-based%20Curriculum/image%202.png"/></a></figure><p id="2dd7eabe-f824-8100-9f2d-e5bfdb87a25e" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-81a4-8e79-e2511cc43ea6" class="" dir="auto">What’s Bittle X made of?</h3><p id="2dd7eabe-f824-817d-ad2e-d024395b8297" class="" dir="auto">Bittle X is made up of a microcontroller (an onboard computer) that is Arduino-compatible, and it uses motors (servos) that allow it to move around.</p><figure id="2dd7eabe-f824-81ec-b624-c539127981f1" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.47.21_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.47.21_PM.png"><img style="width:487.9687805175781px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.47.21_PM.png"/></a></figure><figure id="2dd7eabe-f824-819c-9fee-f0f92dd0df04" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/image%201.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/image%201.png"><img style="width:709.96533203125px" src="Petoi%20Web-based%20Curriculum/image%201.png"/></a></figure><p id="2dd7eabe-f824-81f3-a7c7-d0fd482af9db" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-816b-b2d7-fb59db4d10a1" class="" dir="auto">How do robots behave?</h3><p id="2dd7eabe-f824-81ca-be56-d5e55259c08c" class="" dir="auto">Robots have <code>sensing</code>, <code>thinking</code>, and <code>reacting</code>.</p><figure id="2dd7eabe-f824-81b8-b214-f733e3e8c1f4" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.46.06_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.46.06_PM.png"><img style="width:620.9548950195312px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.46.06_PM.png"/></a></figure><p id="2dd7eabe-f824-8127-9204-c882acf96de7" class="" dir="auto">
+</p><p id="2dd7eabe-f824-813b-9bb4-d5d5e4d04b09" class="" dir="auto">Humans have different senses— we perceive the environment. After that, we remember it (in our brain) and process the things that we experienced. Then we react based on our experiences.</p><p id="2dd7eabe-f824-81d3-8daa-cdd559a92530" class="" dir="auto">In the same way, a robot dog will sense the environment, gather data on what is around it, and then process what it learns. However, the <code>brain</code> is a <code>chip</code>, such as a computer. And the robot dog will react by moving with its servos or making sounds with its speakers!</p><figure id="2dd7eabe-f824-811b-8bcf-c90db24a9fc2" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.46.13_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.46.13_PM.png"><img style="width:273.9757080078125px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.46.13_PM.png"/></a></figure><p id="2dd7eabe-f824-811b-ae36-e71d398b3181" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8165-9772-f12efc0a5dbd" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-8188-995c-f47f827144fc" class="" dir="auto">Bittle Island</h3><p id="2dd7eabe-f824-81d4-9d66-ec887de1fe9b" class="" dir="auto">If Bittle were an island with different towns and research buildings, then it would be a <code>Smart City</code>! ( Bittle is the family name of Petoi robot dog. Bittle X is part of this family)</p><p id="2dd7eabe-f824-819d-8e2a-df1bf6a3b884" class="" dir="auto">Bittle Island has many features that showcase the robot’s abilities.</p><ul id="2dd7eabe-f824-812e-9f14-d81c43f8b669" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sound Institute - Sound</li></ul><ul id="2dd7eabe-f824-819f-99ed-dd5ad7b81803" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sport Center - Motion</li></ul><ul id="2dd7eabe-f824-81e7-8fa8-dd8a6096dad9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">…and more</li></ul><figure id="2dd7eabe-f824-81e1-9616-e5b4008facde" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.51.33_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.51.33_PM.png"><img style="width:490.95489501953125px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.51.33_PM.png"/></a></figure><div id="2dd7eabe-f824-8118-ad31-e094b538ff26" class="column-list" data-notion-column-list="" dir="auto"><div id="2dd7eabe-f824-812c-b096-c1422dc1a52f" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="2dd7eabe-f824-8164-b02f-d6a8cd579962" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.51.13_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.51.13_PM.png"><img style="width:331.9618225097656px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.51.13_PM.png"/></a></figure></div><div id="2dd7eabe-f824-81fa-8227-f1abc51ade6d" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="2dd7eabe-f824-8130-9de2-f5366e6e8e5b" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.51.06_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.51.06_PM.png"><img style="width:412.9687805175781px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-12_at_5.51.06_PM.png"/></a></figure></div></div><p id="2dd7eabe-f824-81ad-9e58-c21214e4d437" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-8134-938b-ee32c125bfbe" class="" dir="auto">Summary</h3><ul id="2dd7eabe-f824-81e4-bb6d-eda35f44ea7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">We learned what robots do, what they are made of, and how robots behave similarly to humans.</li></ul><ul id="2dd7eabe-f824-814a-995d-ce56c711fc0c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">We learned what Bittle X can do, from movement to sound.</li></ul><p id="2dd7eabe-f824-81a7-a2ad-ed8708346b22" class="" dir="auto">
+</p><hr id="2dd7eabe-f824-81bc-a1c3-c3336f70eb5f" dir="auto"/><p id="2dd7eabe-f824-8183-9ae6-dd63e377ffd1" class="" dir="auto">
+</p><h1 id="2dd7eabe-f824-8130-9a37-fff8ada8bbd0" class="" dir="auto">🐶 Topic 3: Teach Bittle X a New Trick with Code Blocks</h1><h3 id="2dd7eabe-f824-8112-b716-eb06f91ee787" class="" dir="auto">What You’ll Learn</h3><ul id="2dd7eabe-f824-8144-8d78-da058ca16f64" class="bulleted-list" dir="auto"><li style="list-style-type:disc">We will learn how to program Bittle X to move using coding blocks.</li></ul><ul id="2dd7eabe-f824-811b-a998-cd9cefc7ba97" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Singing Bittle X - Train Bittle X using the Petoi Web Coding Blocks to show a personality through moods, such as happy, sleepy, or sad. Use sounds and movements.</li></ul><ul id="2dd7eabe-f824-8163-9846-e4c10bd2d82a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pet Trick - How to program Bittle X with custom tricks using the Petoi Web Coding Blocks.</li></ul><ul id="2dd7eabe-f824-8102-a5ed-e2855a144c43" class="bulleted-list" dir="auto"><li style="list-style-type:disc">And more projects where we will learn the functionality of Petoi Web Coding Blocks and Bittle!</li></ul><p id="2dd7eabe-f824-81e4-9685-dcb1ebccb73c" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-810d-a812-c1eb50e09d13" class="" dir="auto">Video tutorial</h3><figure id="2dd7eabe-f824-8129-8351-cf96eb53b68c" dir="ltr"><div class="source"><a href="https://www.youtube.com/watch?v=Tfk_1Z0ayNk&amp;list=PLHMFXft_rV6POrzm8O12Nybdy1-FS1ymg&amp;index=6&amp;ab_channel=PetoiCamp">https://www.youtube.com/watch?v=Tfk_1Z0ayNk&amp;list=PLHMFXft_rV6POrzm8O12Nybdy1-FS1ymg&amp;index=6&amp;ab_channel=PetoiCamp</a></div></figure><h3 id="2dd7eabe-f824-810f-afec-f21324e943e6" class="" dir="auto">Introduction</h3><p id="2dd7eabe-f824-8125-8b77-c61bea6a3ad0" class="" dir="auto">Robot dogs have a lot of movement in them. Our robot dog, Bittle, already has pre-made tricks, such as <code>jump</code>, <code>sit</code>, <code>be table</code>, and many more fun movements. See the <code>App</code> section on and try out the different tricks.</p><p id="2dd7eabe-f824-8117-a672-c35967e2d574" class="" dir="auto">
+</p><figure id="2dd7eabe-f824-812c-8975-cb8d5d2f8f8a" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/image%203.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/image%203.png"><img style="width:476.984375px" src="Petoi%20Web-based%20Curriculum/image%203.png"/></a></figure><p id="2dd7eabe-f824-8180-a47b-cc31995ce0cc" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8169-8182-f562618751d3" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8148-8998-cf835a951af7" class="" dir="auto">But can a robot dog learn new tricks? We can use software to customize Bittle’s movements and create our own custom tricks. Let’s look at a few methods to do that.</p><p id="2dd7eabe-f824-817f-95e7-d56016b3a04e" class="" dir="auto">The first thing we can do to train the robot dog is to use one of the following: (1) the Skill Composer, which comes along with Bittle software; (2) Petoi Web Coding Blocks; and (3) Arduino IDE, which is text-based coding. You can see this summary in Figure 1.</p><p id="2dd7eabe-f824-8111-8c9a-df467f288dbc" class="" dir="auto">
+</p><figure id="2dd7eabe-f824-8138-aca3-f4fe5f50b094" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2026-01-03_at_3.14.03_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2026-01-03_at_3.14.03_PM.png"><img style="width:600.9722290039062px" src="Petoi%20Web-based%20Curriculum/Screenshot_2026-01-03_at_3.14.03_PM.png"/></a><figcaption>Figure 1. Different ways to program your Bittle</figcaption></figure><p id="2dd7eabe-f824-8142-8cf3-e8800ee79bc8" class="" dir="auto">
+</p><p id="2dd7eabe-f824-819c-92df-d6bcae4a7e35" class="" dir="auto">For these projects, we will start by using web block-based coding. For the Skill Composer tutorial, see the topic on using the Skill Composer to make the same project below.</p><h2 id="2dd7eabe-f824-8153-8cbc-dbdcfa8505bc" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Projects</span></strong></h2><h3 id="2dd7eabe-f824-8195-a670-d2fe8f6d0769" class="" dir="auto">✨  Project 3.1: Singing Bittle X - Train Bittle X to show a personality through moods, movements, and singing</h3><figure id="2dd7eabe-f824-81f1-9d54-e5aca6c936d8" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Project%20Singing%20Bittle%20X%20-%20Train%20Bittle%20X%20to%20show%20%202dd7eabef82481f19d54e5aca6c936d8.html" data-notion-page-id="2dd7eabe-f824-81f1-9d54-e5aca6c936d8" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec"><span class="icon" data-emoji="🎏"></span>*Project: Singing Bittle X - Train Bittle X to show a personality through moods, movement, and singing</a></figure><figure id="2dd7eabe-f824-8160-9c0c-c0f91ec8c826" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Standards%20Alignment%202dd7eabef82481609c0cc0f91ec8c826.html" data-notion-page-id="2dd7eabe-f824-8160-9c0c-c0f91ec8c826" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec">Standards Alignment</a></figure><p id="2dd7eabe-f824-8125-8d88-d8e97e0db02e" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-8159-bdc8-d4974d7f95db" class="" dir="auto">✨ Project 3.2: Dance Choreography - Train Bittle X to Do a Dance</h3><figure id="2dd7eabe-f824-818c-be51-e3643dedaeef" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Project%20Dance%20Choreography%20-%20Train%20Bittle%20X%20to%20Do%20%202dd7eabef824818cbe51e3643dedaeef.html" data-notion-page-id="2dd7eabe-f824-818c-be51-e3643dedaeef" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec"><span class="icon" data-emoji="🎟️"></span>*Project: Dance Choreography - Train Bittle X to Do a Dance</a></figure><figure id="2dd7eabe-f824-8148-87b5-c9276bb866d1" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Standards%20Alignment%202dd7eabef824814887b5c9276bb866d1.html" data-notion-page-id="2dd7eabe-f824-8148-87b5-c9276bb866d1" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec">Standards Alignment</a></figure><p id="2dd7eabe-f824-8165-8dd6-ed22d383b2bd" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-8176-acf3-dd6d6a1e0046" class="" dir="auto">✨ Project 3.3: Make Bittle X Do Random Skills</h3><figure id="2dd7eabe-f824-8120-8523-c04c10a84c81" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Project%20Make%20Bittle%20X%20do%20Random%20Skills%202dd7eabef82481208523c04c10a84c81.html" data-notion-page-id="2dd7eabe-f824-8120-8523-c04c10a84c81" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec"><span class="icon" data-emoji="🛟"></span>*Project: Make Bittle X do Random Skills</a></figure><figure id="2dd7eabe-f824-81e3-ab2a-cd3b071939dd" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Standards%20Alignment%202dd7eabef82481e3ab2acd3b071939dd.html" data-notion-page-id="2dd7eabe-f824-81e3-ab2a-cd3b071939dd" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec">Standards Alignment</a></figure><h3 id="2dd7eabe-f824-816a-ba3e-e7533d97db9c" class="" dir="auto">Summary</h3><p id="2dd7eabe-f824-8184-9f34-fb0910c0c1bd" class="" dir="auto">In this lesson, we learned how Bittle X can be programmed using Petoi Web Coding Blocks to perform basic movements that can be made into a custom pet trick.</p><ul id="2dd7eabe-f824-8133-aba5-cd2de777ed86" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Petoi Web Coding Blocks can be used to program Bittle for motion and sound.</li></ul><ul id="2dd7eabe-f824-8154-b4de-d6c0be471ff9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">We can also use more sensors to incorporate into the coding blocks to program more projects.</li></ul><p id="2dd7eabe-f824-8163-b1b4-f46d8c7513d2" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81e2-8e68-ceac487ada30" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81f4-a792-f2a969febfcb" class="" dir="auto">
+</p><hr id="2dd7eabe-f824-81b8-9973-d37bc51e1318" dir="auto"/><p id="2dd7eabe-f824-81b2-88a5-dc979d0671fe" class="" dir="auto">
+</p><h1 id="2dd7eabe-f824-818e-b345-f7da803164ca" class="" dir="auto">🐶 Topic 4: Teach Bittle X More Motion</h1><h3 id="2dd7eabe-f824-81f3-b2b9-d67568386658" class="" dir="auto">What You’ll Learn</h3><ul id="2dd7eabe-f824-8146-945b-f2d2b18001b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">We will learn more about loops and conditions, and make Bittle move by incrementing variables.</li></ul><p id="2dd7eabe-f824-81b9-aa2c-d1d3c3300ea0" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-8158-8e0b-dc671671db26" class="" dir="auto">Video Tutorial with Petoi Coding Blocks to Illustrate the Workflow Tutorial</h3><figure id="2dd7eabe-f824-8193-bc01-d2182d88d051" dir="ltr"><div class="source"><a href="https://www.youtube.com/watch?v=mlNnQ8RTSjQ&amp;list=PLHMFXft_rV6POrzm8O12Nybdy1-FS1ymg&amp;index=3">https://www.youtube.com/watch?v=mlNnQ8RTSjQ&amp;list=PLHMFXft_rV6POrzm8O12Nybdy1-FS1ymg&amp;index=3</a></div></figure><h3 id="2dd7eabe-f824-8163-902d-e29008f6d60c" class="" dir="auto">Introduction</h3><p id="2dd7eabe-f824-81fc-b369-feffaa6ce5af" class="" dir="auto">Coding blocks are used for making Bittle X go through a program that we create. There are lots of blocks in Petoi Web Coding Blocks.</p><p id="2dd7eabe-f824-81f6-8bd0-e6a29a2027d9" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-81ca-a4af-c3895b26b361" class="" dir="auto">Explanation of Joints and Joint Blocks</h3><p id="2dd7eabe-f824-81e7-bc88-cea1462ed70d" class="" dir="auto">
+</p><figure id="2dd7eabe-f824-81ef-8272-c7f92cf4fb66" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_8.24.41_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_8.24.41_PM.png"><img style="width:567.96875px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_8.24.41_PM.png"/></a></figure><p id="2dd7eabe-f824-8157-ab2d-c06ffa10a175" class="" dir="auto">
+</p><figure id="2dd7eabe-f824-81a5-b184-c50f2220553c" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_8.25.14_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_8.25.14_PM.png"><img style="width:465.0000305175781px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_8.25.14_PM.png"/></a></figure><p id="2de7eabe-f824-80df-8b4b-c6e3166dd067" class="" dir="auto">With Petoi Web Coding Blocks, the above will look like this:</p><figure id="2de7eabe-f824-8048-a09a-dca0c7dc1122" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2026-01-03_at_5.04.54_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2026-01-03_at_5.04.54_PM.png"><img style="width:588.96875px" src="Petoi%20Web-based%20Curriculum/Screenshot_2026-01-03_at_5.04.54_PM.png"/></a></figure><h3 id="2dd7eabe-f824-8172-a2e2-d16226d5a81d" class="" dir="auto">✨  Project 4.1: Move Bittle X’s Head and Joints with Loops</h3><figure id="2dd7eabe-f824-81d4-b8f1-de9a19458ec2" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops%202dd7eabef82481d4b8f1de9a19458ec2.html" data-notion-page-id="2dd7eabe-f824-81d4-b8f1-de9a19458ec2" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec"><span class="icon" data-emoji="🛟"></span>*Project: Move Bittle X’s Head and Joints with Loops</a></figure><figure id="2dd7eabe-f824-8170-812f-eba920108651" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Standards%20Alignment%202dd7eabef8248170812feba920108651.html" data-notion-page-id="2dd7eabe-f824-8170-812f-eba920108651" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec">Standards Alignment</a></figure><p id="2dd7eabe-f824-817a-8279-dcf1b08c94ab" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-81c9-88e3-dab74bb6947e" class="" dir="auto">✨  Project 4.2: Obstacle Course - Make Bittle walk around objects in a simple obstacle course.</h3><figure id="2dd7eabe-f824-8125-ad0a-ef1a67286e2f" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Project%20Obstacle%20Course%20-%20Make%20Bittle%20X%20walk%20aroun%202dd7eabef8248125ad0aef1a67286e2f.html" data-notion-page-id="2dd7eabe-f824-8125-ad0a-ef1a67286e2f" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec"><span class="icon" data-emoji="🐕"></span>*Project: Obstacle Course - Make Bittle X walk around objects in a simple obstacle course</a></figure><figure id="2dd7eabe-f824-81a5-8f98-f84da2ca5629" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Standards%20Alignment%202dd7eabef82481a58f98f84da2ca5629.html" data-notion-page-id="2dd7eabe-f824-81a5-8f98-f84da2ca5629" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec">Standards Alignment</a></figure><p id="2dd7eabe-f824-81d5-bd8e-da8b3342ad04" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-814a-bce6-e93e74dd14bc" class="" dir="auto">Summary</h3><p id="2dd7eabe-f824-8185-840d-ddf2b7c8e431" class="" dir="auto">In this lesson, we learned more about how to use loops, conditions, and variables in Petoi Web Coding Blocks.</p><ul id="2dd7eabe-f824-81fd-bca5-ea11d42cbd03" class="bulleted-list" dir="auto"><li style="list-style-type:disc">We can evaluate code and enhance the performance and usability by using loops and variables.</li></ul><p id="2dd7eabe-f824-81f0-9eb8-c3789c3a64c6" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8109-ad80-ff6b5d34b289" class="" dir="auto">
+</p><hr id="2dd7eabe-f824-8149-a7a6-d71f67ce2930" dir="auto"/><p id="2dd7eabe-f824-81a2-a00e-fd0c055b9be9" class="" dir="auto">
+</p><h1 id="2dd7eabe-f824-81e9-95a1-f1eddde39bb5" class="" dir="auto">🐶 Topic 4.5. - Teach Bittle X a New Trick Revisited -  with Skill Composer</h1><h3 id="2dd7eabe-f824-8126-850c-c42aba108a76" class="" dir="auto">What You’ll Learn</h3><ul id="2dd7eabe-f824-8142-9653-ea362e4999ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pet Trick - How to program Bittle X with custom tricks using the Skill Composer</li></ul><p id="2dd7eabe-f824-8157-a3b6-fbda13ab1e9d" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-8178-a6da-e9e46361f67b" class="" dir="auto">Introduction: Skill Composer</h3><p id="2dd7eabe-f824-81cf-aee2-dfa1a7a70286" class="" dir="auto">The Skill Composer is one of the included software programs inside Petoi Desktop App.</p><ul id="36a7eabe-f824-80e0-91b9-f800c6d8fd0f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://docs.petoi.com/desktop-app/skill-composer">documentation for Bittle X</a></li></ul><ul id="36a7eabe-f824-8072-86d2-d8d04cbf6149" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://docs.petoi.com/desktop-app/skill-composer">documentation</a><a href="https://guide.petoi.com/desktop-app/skill-composer"> for Bittle X V2</a></li></ul><p id="36a7eabe-f824-80ed-8ab6-cf981326a61e" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81f0-9526-c13af673ac71" class="" dir="auto">Using the Skill Composer, we will try the following project.</p><p id="2dd7eabe-f824-8123-9ad2-cfd2850b43ae" class="" dir="auto">
+</p><h2 id="2dd7eabe-f824-8156-b7a4-caf159d250f7" class="" dir="auto">✨ Project: Dance Choreography with Skill Composer - Train Bittle X to do a dance from basic movements</h2><figure id="2dd7eabe-f824-8111-86ce-c411dc55d0d7" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Project%20Dance%20Choreography%20with%20Skill%20Composer%20-%20T%202dd7eabef824811186cec411dc55d0d7.html" data-notion-page-id="2dd7eabe-f824-8111-86ce-c411dc55d0d7" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec"><span class="icon" data-emoji="🏬"></span>Project: Dance Choreography with Skill Composer - Train Bittle X to do a dance from basic movements</a></figure><figure id="2dd7eabe-f824-8123-a37b-e3bfb68054c5" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Standards%20Alignment%202dd7eabef8248123a37be3bfb68054c5.html" data-notion-page-id="2dd7eabe-f824-8123-a37b-e3bfb68054c5" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec">Standards Alignment</a></figure><h3 id="2dd7eabe-f824-81f9-89a2-e8a6332a2392" class="" dir="auto">Summary</h3><p id="2dd7eabe-f824-816e-9c52-d0a2f23cc935" class="" dir="auto">In this lesson, we learned how Bittle X can be programmed using the Skill Composer to perform basic movements that can be made into a custom pet trick.</p><p id="2dd7eabe-f824-81f4-877f-edfd5590f181" class="" dir="auto">
+</p><hr id="2dd7eabe-f824-81fd-9e66-f472d6ff37db" dir="auto"/><p id="2dd7eabe-f824-8126-96b6-d6e43ef81d3f" class="" dir="auto">
+</p><h1 id="2dd7eabe-f824-8176-9c5b-ee560741dead" class="" dir="auto">🐶 Projects with Sensors! An Introduction</h1><figure id="2dd7eabe-f824-8184-955e-c5e8d64def88" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_9.04.14_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_9.04.14_PM.png"><img style="width:251.9791717529297px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_9.04.14_PM.png"/></a></figure><h3 id="2dd7eabe-f824-81f3-84b3-ff5975c0c920" class="" dir="auto">Introduction</h3><p id="2dd7eabe-f824-81b5-bdba-e0f1c965e431" class="" dir="auto">We can use sensors to do more projects with Bittle X! The sensor pack includes the Light sensor, Touch sensor, Gesture sensor, Motion Sensor, and Distance sensor.</p><p id="2dd7eabe-f824-81c8-bfd6-c628f86777b5" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81c9-948b-f6f095c74ef7" class="" dir="auto">Why use sensors?</p><p id="2dd7eabe-f824-8148-a191-d1bc7fc501f5" class="" dir="auto">Sensors are important because:</p><ul id="2dd7eabe-f824-8131-9dcb-d67d5b2450fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">They allow us to collect more data (light, distance, gestures, etc.)</li></ul><ul id="2dd7eabe-f824-8134-a9b7-e2d262a11953" class="bulleted-list" dir="auto"><li style="list-style-type:disc">We can use that new data for project ideas, such as storing the data into variables and making Bittle react based on the variables.</li></ul><ul id="2dd7eabe-f824-81d8-ae04-f98ed7a9ced3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">For example, Bittle can hold a bone, and if the bone is touched, Bittle will react by barking.</li></ul><p id="2dd7eabe-f824-81f8-bcdd-ce5242711fd7" class="" dir="auto">
+</p><p id="2dd7eabe-f824-812b-afa1-eba95b014c5a" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8106-a042-eb707b99b623" class="" dir="auto">Intro to Sensors - A technical guide</p><ul id="2dd7eabe-f824-8103-aad3-da1731bd5775" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://guide.petoi.com/extensible-modules/light-sensor">Light Sensor</a> - measures brightness and allows Bittle to follow a light source. Employs two analog input pins in the Grove connector.</li></ul><ul id="2dd7eabe-f824-8184-9938-de78fa1e9531" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://guide.petoi.com/extensible-modules/touch-sensor">Touch Sensor</a> - includes two touch pads and works as a simple keyboard. Employs two digital input pins in the Grove connector.</li></ul><ul id="2dd7eabe-f824-8160-96ed-cdac8a0891b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://guide.petoi.com/extensible-modules/gesture-sensor">Gesture Sensor</a> - enables the robot to recognize simple top, down, left, and right gestures, making it possible to perform tricks. Employs the Grove connector 12C pins (SCL/SDA).</li></ul><ul id="2dd7eabe-f824-8132-99ac-c9f58f950275" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://guide.petoi.com/extensible-modules/pir-motion-sensor">PIR Motion Sensor</a> - enables a robot to recognize the movement of a warm object, such as your hand, and makes Bittle capable of guarding a room. It employs one digital input pin for the Grove connector.</li></ul><ul id="2dd7eabe-f824-810d-a33d-f65e15423053" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://docs.petoi.com/extensible-modules/ir-distance-sensor">Infrared Distance Sensor</a> - enables a robot to detect the distances to the front obstacles on both sides. Employs two analog input pins in the Grove connector.</li></ul><p id="2dd7eabe-f824-8148-b371-ef185d02efc7" class="" dir="auto">
+</p><hr id="2dd7eabe-f824-819f-8c42-ca0f88215bb9" dir="auto"/><p id="2dd7eabe-f824-8106-8010-e87665c13222" class="" dir="auto">
+</p><h1 id="2dd7eabe-f824-8191-a6cb-c7a66fb14279" class="" dir="auto">🐶  Topic 5: PIR Sensor (Motion Detection)</h1><h3 id="2dd7eabe-f824-81cf-8227-fe412e12c5c6" class="" dir="auto">What You’ll Learn</h3><ul id="2dd7eabe-f824-81de-9a8a-d2a13eef9dc9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In this lesson, you’ll learn how to use the motion detector (PIR sensor).</li></ul><h3 id="2dd7eabe-f824-8150-8678-cfff550b5bbe" class="" dir="auto">Video Tutorial with Petoi Coding Blocks to Illustrate the Workflow Tutorial</h3><figure id="2dd7eabe-f824-81c0-be42-db37686c83b7" dir="ltr"><div class="source"><a href="https://www.youtube.com/watch?v=O6N58jV3Duw&amp;list=PLHMFXft_rV6POrzm8O12Nybdy1-FS1ymg&amp;index=8&amp;ab_channel=PetoiCamp">https://www.youtube.com/watch?v=O6N58jV3Duw&amp;list=PLHMFXft_rV6POrzm8O12Nybdy1-FS1ymg&amp;index=8&amp;ab_channel=PetoiCamp</a></div></figure><p id="2dd7eabe-f824-810c-993e-fd0ee3580089" class="" dir="auto">A Motion sensor (PIR sensor) detects if there is any motion from another object.</p><p id="2dd7eabe-f824-813f-bf30-fa27a359e12c" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8177-95f8-cc15f7ee7a2e" class="" dir="auto">How does a motion sensor work?</p><figure id="2dd7eabe-f824-8173-b441-f1a036effd42" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_9.53.37_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_9.53.37_PM.png"><img style="width:534.982666015625px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_9.53.37_PM.png"/></a></figure><p id="2dd7eabe-f824-8197-94db-e116bbc2f359" class="" dir="auto">The sensor detects infrared light, a type of light that you can’t see with your eyes! Humans give off infrared light, so the sensor can detect if a human is present or not.</p><p id="2dd7eabe-f824-81cf-a830-fa7860d300de" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81ba-8e56-e54be15c4622" class="" dir="auto">In this project, you’ll use infrared light to sense a human and to train Bittle how to react.</p><p id="2dd7eabe-f824-8100-8d8f-c6a9c1508324" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-81cf-a3e5-fdb666e3c5b3" class="" dir="auto">✨  Project: Sleepy Guard: Bittle X sleeps soundly until it senses motion. Then it sits up and barks</h3><figure id="2dd7eabe-f824-81d1-a42b-cbfde64f368d" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Project%20Sleepy%20Guard%20Bittle%20X%20sleeps%20soundly%20until%202dd7eabef82481d1a42bcbfde64f368d.html" data-notion-page-id="2dd7eabe-f824-81d1-a42b-cbfde64f368d" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec"><span class="icon" data-emoji="🧸"></span>*Project: Sleepy Guard: Bittle X sleeps soundly until it senses motion. Then it sits up and barks.</a></figure><figure id="2dd7eabe-f824-816a-b0ce-ceee33a0406a" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Standards%20Alignment%202dd7eabef824816ab0ceceee33a0406a.html" data-notion-page-id="2dd7eabe-f824-816a-b0ce-ceee33a0406a" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec">Standards Alignment</a></figure><p id="2dd7eabe-f824-8131-a9e2-cd3665f4efd3" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-8139-a776-e8f073641793" class="" dir="auto">Summary</h3><ul id="2dd7eabe-f824-8156-91a0-c5231e5819ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">A motion sensor can detect an object.</li></ul><p id="2dd7eabe-f824-8117-af43-dc5b006948ec" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-81bf-aa99-e272b97094ea" class="" dir="auto">More Project Ideas</h3><ul id="2dd7eabe-f824-81e0-8a7e-e30c3bc4f0be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sleepy Guard: Bittle sleeps soundly until it senses motion. Then it sits up and barks.</li></ul><ul id="2dd7eabe-f824-8195-83be-dd121f60282c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hide and Seek: Bittle walks around and then stops when it senses someone or runs into an object.</li></ul><p id="2dd7eabe-f824-816e-873d-ccdd35cacb41" class="" dir="auto">
+</p><hr id="2dd7eabe-f824-811c-a463-d4e0bc7423db" dir="auto"/><p id="2dd7eabe-f824-81ba-968f-c8068e8e12ce" class="" dir="auto">
+</p><h1 id="2dd7eabe-f824-815d-a0b0-edde59e381e4" class="" dir="auto">🐶 Topic 6: Bone Touch Sensor</h1><h3 id="2dd7eabe-f824-8111-9773-f524b0bfa71a" class="" dir="auto">What You’ll Learn</h3><ul id="2dd7eabe-f824-81b3-8c34-dc8b875e418b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In this lesson, you’ll learn how to set up and use the touch sensor.</li></ul><h3 id="2dd7eabe-f824-811f-a62d-f39f6661e3bf" class="" dir="auto">Video Tutorial with Petoi Coding Blocks to Illustrate the Workflow</h3><figure id="2dd7eabe-f824-8166-9665-da2788271362" dir="ltr"><div class="source"><a href="https://www.youtube.com/watch?v=vL2Hgw5PgqY&amp;list=PLHMFXft_rV6POrzm8O12Nybdy1-FS1ymg&amp;index=8&amp;ab_channel=PetoiCamp">https://www.youtube.com/watch?v=vL2Hgw5PgqY&amp;list=PLHMFXft_rV6POrzm8O12Nybdy1-FS1ymg&amp;index=8&amp;ab_channel=PetoiCamp</a></div></figure><h3 id="2dd7eabe-f824-81bd-a3ec-c0279c05c80b" class="" dir="auto">Introduction</h3><ul id="2dd7eabe-f824-81ce-a14c-e904b278f0af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">A touch sensor from Bittle X’s bone has two sides. Each side corresponds to a different port/input, which we can use for our program.</li></ul><h3 id="2dd7eabe-f824-81d5-a320-ed6bed74fe88" class="" dir="auto">✨  Project: Don’t Take My Bone - Bittle X reacts by walking backwards</h3><figure id="2dd7eabe-f824-81f5-9e81-ffe00b29eef3" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Don%E2%80%99t%20Take%20My%20Bone%20-%20Bittle%20X%20reacts%20by%20walking%20ba%202dd7eabef82481f59e81ffe00b29eef3.html" data-notion-page-id="2dd7eabe-f824-81f5-9e81-ffe00b29eef3" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec"><span class="icon" data-emoji="🏨"></span>*Don’t Take My Bone - Bittle X reacts by walking backwards when someone touches the bone sensor.</a></figure><figure id="2dd7eabe-f824-819d-a034-d0758d31fe0d" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Standards%20Alignment%202dd7eabef824819da034d0758d31fe0d.html" data-notion-page-id="2dd7eabe-f824-819d-a034-d0758d31fe0d" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec">Standards Alignment</a></figure><h3 id="2dd7eabe-f824-8111-bd5d-d34b828cdbf1" class="" dir="auto">Summary</h3><ul id="2dd7eabe-f824-814b-a9c6-ee362c088053" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The touch sensor can be used to detect long presses or short presses</li></ul><ul id="2dd7eabe-f824-81b2-b70d-c24dc785ccc0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The left and right sides of the touch sensor bone can be independently used as triggers for your program.</li></ul><h3 id="2dd7eabe-f824-812d-8528-da662a660abb" class="" dir="auto">More Project Ideas</h3><ul id="2dd7eabe-f824-814c-8dc7-e7e13c577de0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Interactive Piano - Touch sensor plays a musical note.</li></ul><p id="2dd7eabe-f824-8192-9f2e-ec2532817981" class="" dir="auto">
+</p><hr id="2dd7eabe-f824-81f0-a9fb-c2da88e873f3" dir="auto"/><p id="2dd7eabe-f824-8129-9700-efca5aca6fbb" class="" dir="auto">
+</p><h1 id="2dd7eabe-f824-81b9-8241-e0f5472e4fd3" class="" dir="auto">🐶 Topic 7: Light Sensor</h1><h3 id="2dd7eabe-f824-81d2-83d0-e9c012345fa8" class="" dir="auto">What You’ll Learn</h3><ul id="2dd7eabe-f824-812e-9ecf-c470eb68306f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">How to use a light sensor for your projects</li></ul><ul id="2dd7eabe-f824-810d-909f-c4b4dd5deb91" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Learn the analog read block</strong></li></ul><ul id="2dd7eabe-f824-8154-be2b-ec7d540c01bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Make the head follow the light</strong></li></ul><h3 id="2dd7eabe-f824-818b-8123-c6bf54c85b5f" class="" dir="auto">Introduction</h3><p id="2dd7eabe-f824-81a4-ba8f-e6ea87a06be5" class="" dir="auto">A light sensor detects the amount of light shining on it. Bittle X’s bone has two light sensors, and it can be used to have Bittle X follow or react to a light source.</p><figure id="2dd7eabe-f824-81df-a16f-c2ec517b15e6" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_11.06.59_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_11.06.59_PM.png"><img style="width:628.9757080078125px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_11.06.59_PM.png"/></a></figure><figure id="2dd7eabe-f824-81b9-91f8-d6c67712f12a" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_11.06.36_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_11.06.36_PM.png"><img style="width:652.9688110351562px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_11.06.36_PM.png"/></a></figure><p id="2dd7eabe-f824-81d7-881f-f28b8d99977d" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-8183-b2d0-f33bfe584e1c" class="" dir="auto">✨  Project: Follow the Light - Bittle X does not move until it sees a light shining on it, and then it follows the direction of the light</h3><figure id="2dd7eabe-f824-811c-ae64-dfbe8f70224a" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Project%20Follow%20the%20Light%20-%20Bittle%20X%20does%20not%20move%20%202dd7eabef824811cae64dfbe8f70224a.html" data-notion-page-id="2dd7eabe-f824-811c-ae64-dfbe8f70224a" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec"><span class="icon" data-emoji="🍓"></span>*Project: Follow the Light - Bittle X does not move until it sees a light shining on it, and then it follows the direction of the light.</a></figure><figure id="2dd7eabe-f824-81b4-b617-e394b234ffb5" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Standards%20Alignment%202dd7eabef82481b4b617e394b234ffb5.html" data-notion-page-id="2dd7eabe-f824-81b4-b617-e394b234ffb5" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec">Standards Alignment</a></figure><p id="2dd7eabe-f824-8178-a0b6-cdf023e89639" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-81a1-b551-e7cc631af211" class="" dir="auto">Summary</h3><ul id="2dd7eabe-f824-81c5-a166-f5919b40d9d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bittle X’s light sensor can be used for tracking the amount of light.</li></ul><p id="2dd7eabe-f824-8110-97aa-ea8c39767db0" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-8114-9f67-d6be282ab59b" class="" dir="auto">More Project Ideas</h3><ul id="2dd7eabe-f824-8113-b54a-c48b928dead8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hide from the Light - Bittle X hides from any bright sources of light.</li></ul><p id="2dd7eabe-f824-8176-9e29-d96bcb22c419" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81a5-8a5b-eb61598caa08" class="" dir="auto">
+</p><p id="2dd7eabe-f824-819c-8804-f0390e62f58d" class="" dir="auto">
+</p><hr id="2dd7eabe-f824-8139-9e84-f442dc77e61a" dir="auto"/><p id="2dd7eabe-f824-8112-bced-f80ffe17f752" class="" dir="auto">
+</p><h1 id="2dd7eabe-f824-81a6-9563-e0ad59f32616" class="" dir="auto">🐶 Topic 8: IR Sensor (Distance Detection)</h1><h3 id="2dd7eabe-f824-8181-a847-f3bbdd89b0e4" class="" dir="auto">What You’ll Learn</h3><ul id="2dd7eabe-f824-8173-87a9-ee08a5447739" class="bulleted-list" dir="auto"><li style="list-style-type:disc">You will learn how to use a distance sensor (IR) for your Bittle.</li></ul><ul id="2dd7eabe-f824-81a6-98b3-c63239c83d46" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Learn about reflective sensors and how to use them</strong></li></ul><ul id="2dd7eabe-f824-8171-acd9-c29200c63803" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Print the sensor’s return value to the serial monitor</strong></li></ul><ul id="2dd7eabe-f824-81f5-b452-c7588ca6c3f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Play sound when detecting obstacles</strong></li></ul><ul id="2dd7eabe-f824-8132-97d3-e57273cc121a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Use the reflective sensor to recognize obstacles and count</strong></li></ul><h3 id="2dd7eabe-f824-81f3-ae4c-fb73dc9ea801" class="" dir="auto">Introduction</h3><p id="2dd7eabe-f824-8174-af7e-dac758d573f0" class="" dir="auto">An IR (Infrared Reflection), or distance sensor, is used to detect how far other objects are. </p><p id="2dd7eabe-f824-8153-b1ef-d2b795486f4c" class="" dir="auto"><strong>The reflective photoelectric sensor is a photoelectric sensor that couples the transmitter and the receiver into one unit and uses the reflection principle to achieve photoelectric control. It can be used to detect changes in light and color of the ground, as well as detecting approaching objects.</strong></p><figure id="2dd7eabe-f824-81bd-b721-ec97efe34c93" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_11.11.03_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_11.11.03_PM.png"><img style="width:170.97222900390625px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_11.11.03_PM.png"/></a></figure><p id="2dd7eabe-f824-815b-9a98-d7394c7d5820" class="" dir="auto">
+</p><figure id="2dd7eabe-f824-81c9-b760-d3d8ab5e14e3" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_11.11.10_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_11.11.10_PM.png"><img style="width:219.9652862548828px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-11_at_11.11.10_PM.png"/></a></figure><p id="2dd7eabe-f824-81bf-8a14-ff39e94b47a0" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-817f-a6d9-efd7c794c768" class="" dir="auto">✨  Project: Personal Space - Bittle X automatically makes a sound or keeps a distance from people when someone gets too close.</h3><figure id="2dd7eabe-f824-81f9-b725-ce39ca9d1541" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Project%20Personal%20Space%20-%20Bittle%20X%20automatically%20ma%202dd7eabef82481f9b725ce39ca9d1541.html" data-notion-page-id="2dd7eabe-f824-81f9-b725-ce39ca9d1541" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec"><span class="icon" data-emoji="🧭"></span>*Project: Personal Space - Bittle X automatically makes a sound or keeps a distance from people when someone gets too close.</a></figure><figure id="2dd7eabe-f824-816f-9b3f-fb0f83aaa746" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Standards%20Alignment%202dd7eabef824816f9b3ffb0f83aaa746.html" data-notion-page-id="2dd7eabe-f824-816f-9b3f-fb0f83aaa746" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec">Standards Alignment</a></figure><h3 id="2dd7eabe-f824-8162-a935-e03f6a5c5f75" class="" dir="auto">Summary</h3><ul id="2dd7eabe-f824-8196-8b6f-c65156fb816c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">A distance sensor can measure the distance to an obstacle.</li></ul><ul id="2dd7eabe-f824-8130-a5b1-e7521ccdaa02" class="bulleted-list" dir="auto"><li style="list-style-type:disc">To make Bittle X play a sound when it detects an object, we can try Task 1-2 and make the sensor trigger an event.</li></ul><ul id="2dd7eabe-f824-8104-b5f8-cdfe1fffd686" class="bulleted-list" dir="auto"><li style="list-style-type:disc">To make Bittle X count objects, we can try Task 4.</li></ul><p id="2dd7eabe-f824-8111-8db6-e8ed82d61e50" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-8147-80a0-f02ecdd402fa" class="" dir="auto">More Project Ideas</h3><p id="2dd7eabe-f824-8110-86ba-e4b2c23fa768" class="" dir="auto">Invisible Leash - Bittle X goes on a walk and avoids running into objects.</p><p id="2dd7eabe-f824-817d-8fa1-da20c0ae7669" class="" dir="auto">
+</p><hr id="2dd7eabe-f824-81ab-9354-d8c0855d7c50" dir="auto"/><p id="2dd7eabe-f824-8121-8e84-d09de4d8d637" class="" dir="auto">
+</p><h1 id="2dd7eabe-f824-81c0-b234-e27c579195f4" class="" dir="auto">🐶 Topic 9: Gesture Sensor</h1><h3 id="2dd7eabe-f824-81fd-a33b-dbb9683abfa3" class="" dir="auto">What You’ll Learn</h3><ul id="2dd7eabe-f824-819c-9c15-d8781903613b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">How to use the Gesture sensor</li></ul><h3 id="2dd7eabe-f824-8142-a84a-d422eed1c24f" class="" dir="auto">Video Tutorial with Petoi Coding Blocks to Illustrate the Workflow</h3><figure id="2dd7eabe-f824-812f-b48f-cc38ab0521a9" dir="ltr"><div class="source"><a href="https://www.youtube.com/watch?v=1sznhot5U0E&amp;ab_channel=PetoiCamp">https://www.youtube.com/watch?v=1sznhot5U0E&amp;ab_channel=PetoiCamp</a></div></figure><h3 id="2dd7eabe-f824-817c-b831-ecb89f6a60cf" class="" dir="auto">Introduction</h3><ul id="2dd7eabe-f824-8113-b02c-d01ad1a7d0ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The sensor features advanced gesture detection, proximity detection, and digital ambient light sensing. Gesture detection can accurately sense &quot;up, down, left, and right&quot; and more complex movements.<figure id="2dd7eabe-f824-81dd-80d0-e8fe1f5cd8e7" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-14_at_9.06.28_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-14_at_9.06.28_PM.png"><img style="width:655.9722290039062px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-09-14_at_9.06.28_PM.png"/></a></figure></li></ul><p id="2dd7eabe-f824-8134-b268-c3d2c9c9520f" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-819f-9eed-eeeee22add83" class="" dir="auto">✨  Project: Bark Patrol</h3><figure id="2dd7eabe-f824-8137-a159-dffee2367b70" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Project%20Bark%20Patrol%20-%20Bittle%20X%20is%20standing%20up%20and%20%202dd7eabef8248137a159dffee2367b70.html" data-notion-page-id="2dd7eabe-f824-8137-a159-dffee2367b70" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec"><span class="icon" data-emoji="🪟"></span>*Project: Bark Patrol - Bittle X is standing up and sits down/barks if you gesture Bittle X to sit down.</a></figure><figure id="2dd7eabe-f824-81e4-abd6-eb2e080a79d6" class="link-to-page"><a href="Petoi%20Web-based%20Curriculum/Standards%20Alignment%202dd7eabef82481e4abd6eb2e080a79d6.html" data-notion-page-id="2dd7eabe-f824-81e4-abd6-eb2e080a79d6" data-notion-space-id="1b4a4b62-dc36-4903-870b-138712814eec">Standards Alignment</a></figure><h3 id="2dd7eabe-f824-81ce-8471-ec6527ebe5e8" class="" dir="auto">Summary</h3><ul id="2dd7eabe-f824-81eb-a635-f007987142f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The gesture sensor can provide values <code>0</code>, <code>1</code> ,<code>2</code> ,<code>3</code>  which represent the hand movements of waving up, down, left, and right.<ul id="2dd7eabe-f824-81e4-88a9-e00c4984b476" class="bulleted-list" dir="auto"><li style="list-style-type:circle">We can use this to trigger Bittle X to do actions!</li></ul></li></ul><h3 id="2dd7eabe-f824-8116-bd8c-e6064a7e84d5" class="" dir="auto">More Project Ideas</h3><ul id="2dd7eabe-f824-8146-97ac-ef0ae34530b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Make Bittle X turn its head left and right if you wave left and right on the gesture sensor.</li></ul><p id="2dd7eabe-f824-81ec-bad8-d2a49a25fc63" class="" dir="auto">
+</p><hr id="2dd7eabe-f824-81a0-8fb9-d44467685f7f" dir="auto"/><p id="2dd7eabe-f824-81e4-9877-c1d76be40087" class="" dir="auto">
+</p><h1 id="2dd7eabe-f824-813b-81e5-c300fec79a4d" class="" dir="auto">🐶 Topic 10: Challenges for Student Projects</h1><h3 id="2dd7eabe-f824-8127-8b42-df827f849040" class="" dir="auto">Student Project Ideas:</h3><h4 id="2dd7eabe-f824-8139-8ba3-e320f587883b" class="" dir="auto"><strong>Beginner Projects</strong></h4><p id="2dd7eabe-f824-815a-87e4-c3dc695b31ed" class="" dir="auto">Make Bittle X  Dance - Train Bittle X  to do a dance from basic movements</p><p id="2dd7eabe-f824-8100-be54-f6a6f65b9446" class="" dir="auto">Pet Tricks - Make Bittle X  do your own unique pet trick.</p><p id="2dd7eabe-f824-8185-b1e0-e023a0e8c107" class="" dir="auto">Singing Bittle X  - Make Bittle sing using the musical notes.</p><p id="2dd7eabe-f824-811d-959f-f6305c550d8d" class="" dir="auto">
+</p><h4 id="2dd7eabe-f824-8168-9e69-fce223a10264" class="" dir="auto"><strong>Medium Projects</strong></h4><p id="2dd7eabe-f824-8131-b05e-f325bdc03f75" class="" dir="auto">Obstacle Course - Make X  walk around objects in a simple obstacle course.</p><p id="2dd7eabe-f824-8126-95f4-d6c71d47e7e0" class="" dir="auto">Personalities - Train X to show a personality through moods, such as happy, sleepy, or sad. Use sounds and movements.</p><p id="2dd7eabe-f824-81c6-97e0-e1d461d61d41" class="" dir="auto">
+</p><h4 id="2dd7eabe-f824-81b9-941c-ca4b02974154" class="" dir="auto"><strong>Advanced Projects</strong></h4><p id="2dd7eabe-f824-81c5-bfa0-f96336d00d2f" class="" dir="auto">Delivery Service - Make Bittle X walk in a set path to deliver objects.</p><p id="2dd7eabe-f824-8126-ade9-d0ff599c4fa2" class="" dir="auto">Security Guard - Make Bittle X wander an area and then alert you when it detects something.</p><p id="2dd7eabe-f824-8167-bea7-c8d71481b798" class="" dir="auto">Interactive Storytelling - Make a narrative with Bittle X acting out different stories or scenes.</p><p id="2dd7eabe-f824-81f4-ad11-e72de5dec1e2" class="" dir="auto">Fitness Buddy - Train Bittle X to do exercises and help motivate people for workouts.</p><p id="2dd7eabe-f824-819e-bec8-f9076c11f841" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81a0-8474-d435e2a09c27" class="" dir="auto">
+</p><hr id="2dd7eabe-f824-8164-867d-ee12349b5199" dir="auto"/><p id="2dd7eabe-f824-817b-85e8-c368ba7dcefd" class="" dir="auto">
+</p><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="2dd7eabe-f824-815f-9fa3-f38e80c5ea06" style="display:inline-block">Archive</h1></summary><div class="indented"><h3 id="2dd7eabe-f824-8127-b22b-f047dba1fb26" class="" dir="auto">Deliverable</h3><p id="2dd7eabe-f824-812c-b77a-c46ca4840cc1" class="" dir="auto">Persona: Justin, 41 year old K-12 Teacher </p><p id="2dd7eabe-f824-8173-8e9e-e10c5f3a5d03" class="" dir="auto">Experience with Computers and iPads, but teaches STEM curriculum occasionally. Background in Ethnic Studies/Art.</p><p id="2dd7eabe-f824-8197-9bf1-f04552853b69" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8133-be5e-ce5a2d8e9439" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8151-84fa-d7a9b973dee5" class="" dir="auto">Story: Island of Bittle</p><figure id="2dd7eabe-f824-81a2-b265-d94501368915" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-06-29_at_2.39.37_PM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-06-29_at_2.39.37_PM.png"><img style="width:709.96533203125px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-06-29_at_2.39.37_PM.png"/></a></figure><p id="2dd7eabe-f824-81f2-a549-fbf7cdd060d6" class="" dir="auto">Sound Institute</p><p id="2dd7eabe-f824-8172-a1fd-d7c33724ae5e" class="" dir="auto">Light institute</p><p id="2dd7eabe-f824-8114-a783-dd6e7c35b51f" class="" dir="auto">Sport center</p><p id="2dd7eabe-f824-813a-bfe5-e63008e77af9" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8154-bbd1-def56b04aa7d" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-8186-ae1a-f8452703160c" class="" dir="auto">Day 1</h3><p id="2dd7eabe-f824-8173-be64-c3ba32b7f10d" class="" dir="auto">Goals:</p><ul id="2dd7eabe-f824-818b-8cb0-e95cb4c7220e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Learn how robots work</li></ul><ul id="2dd7eabe-f824-8161-92e2-fc3faaefc390" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Learn how to use mobile app or desktop app to make it move</li></ul><ul id="2dd7eabe-f824-8135-a474-f3cfb3b37b4e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Learn how code blocks work</li></ul><p id="2dd7eabe-f824-81a6-909a-cc1b7f507869" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8138-9b0e-fa64eb33e652" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81be-a2ff-fbcdfb0195de" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81de-a928-f72d0d6c02ff" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8193-9c98-fc42dee3c398" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81a5-bd40-da3ded929f4a" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81a8-a5bd-e19f2d7a52d8" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81c0-ad17-d36cac838dd1" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81e7-83ae-ccb78112b8c0" class="" dir="auto">
+</p><p id="2dd7eabe-f824-819c-b3be-c59dbef14cb5" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8161-b717-f8aabef86356" class="" dir="auto">Lab: turn head</p><p id="2dd7eabe-f824-814c-aaa9-fa94e8e60854" class="" dir="auto">Lab: Make bittle sing</p><p id="2dd7eabe-f824-8188-bcef-d6e672bfc2d9" class="" dir="auto">Lab: sit down and stand up</p><p id="2dd7eabe-f824-81df-aa62-fe11fbd126df" class="" dir="auto">Lab: Skill composer, make dog shake hands</p><p id="2dd7eabe-f824-815f-87ce-e02192a4ba06" class="" dir="auto">Lab: Stand up, sit down, say hello, loop forever</p><figure id="2dd7eabe-f824-8123-967d-e9f0ec436669" class="image" data-notion-image="Petoi%20Web-based%20Curriculum/Screenshot_2025-07-01_at_11.45.50_AM.png" dir="ltr"><a href="Petoi%20Web-based%20Curriculum/Screenshot_2025-07-01_at_11.45.50_AM.png"><img style="width:549.982666015625px" src="Petoi%20Web-based%20Curriculum/Screenshot_2025-07-01_at_11.45.50_AM.png"/></a></figure><p id="2dd7eabe-f824-814f-96d6-ef6aefc12556" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8172-9d4c-ecdc54e9747b" class="" dir="auto">DIY Lab: Make your own action sequence</p><p id="2dd7eabe-f824-8186-8e86-e525b7bf17d7" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8176-82a9-ce9e0467cc91" class="" dir="auto">
+</p><p id="2dd7eabe-f824-818c-9c9f-f6c40f95c330" class="" dir="auto"><br/>Day 2</p><p id="2dd7eabe-f824-8147-a31d-cf3248146983" class="" dir="auto">Goals:</p><ul id="2dd7eabe-f824-81f4-8f49-e05c0bed29ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Learn how to trigger an action with a touch sensor</li></ul><p id="2dd7eabe-f824-81d2-b444-f79341003bf9" class="" dir="auto">Lab: Dog moves back when you touch bone</p><p id="2dd7eabe-f824-8131-97fd-cc1b05052f81" class="" dir="auto">DIY Lab: Make your own action sequence based on a sensor</p><p id="2dd7eabe-f824-8131-a5ff-d5ee893ed75e" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8140-aaf3-c31ecd47e49c" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81de-8264-f5834fcd0388" class="" dir="auto">Day 3</p><p id="2dd7eabe-f824-8167-a750-d4c2123102f0" class="" dir="auto">Goals:</p><ul id="2dd7eabe-f824-81e2-9f6e-efd9d0c0e8c8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Learn how to trigger an action with distance sensor</li></ul><p id="2dd7eabe-f824-8151-88f7-eb8aa1dd2555" class="" dir="auto">Lab: Dog will sit when you motion your hand from far away</p><p id="2dd7eabe-f824-81c2-8dd4-e685203d3a19" class="" dir="auto">DIY Lab: Dog will ___ when you motion your hand from far away</p><p id="2dd7eabe-f824-810b-aa20-c4a42cb08a71" class="" dir="auto">Lab: Dog does not walk into walls?</p><p id="2dd7eabe-f824-813a-ad4f-d20fda861912" class="" dir="auto">
+</p><p id="2dd7eabe-f824-819a-95d4-f018bbd60ed1" class="" dir="auto">Conclusion: Robots</p><p id="2dd7eabe-f824-8121-9b45-f41f82f47b38" class="" dir="auto">
+</p></div></details><p id="2dd7eabe-f824-815e-82e3-e5dc75498892" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

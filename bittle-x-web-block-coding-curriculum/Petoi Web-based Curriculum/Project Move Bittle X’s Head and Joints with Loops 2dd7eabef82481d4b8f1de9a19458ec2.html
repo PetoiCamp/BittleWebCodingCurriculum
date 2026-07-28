@@ -1,0 +1,785 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>*Project: Move Bittle X’s Head and Joints with Loops</title><meta name="data-notion-page-icon" content="🛟"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%9B%9F%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="2dd7eabe-f824-81d4-b8f1-de9a19458ec2" class="page sans" data-notion-page-icon="🛟"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🛟"></span></div><h1 class="page-title" dir="auto">*Project: Move Bittle X’s Head and Joints with Loops</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="2dd7eabe-f824-8118-b87b-d77f39d9b6ec" class="" dir="auto">Table of Contents</p><nav id="2dd7eabe-f824-8189-a635-c6df9700c841" class="block-color-gray table_of_contents" data-notion-highlight="gray" data-notion-toc="" dir="ltr"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-81a0-86e4-fc0395b977a2">Video Tutorial with Petoi Coding Blocks to Illustrate the Workflow</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-81ae-96da-eed554fc3026">Thinking About the Task</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#33e7eabe-f824-8019-a829-fbd7dba110b9">Initial Setup</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-81f5-b6bf-d7b9e11605ed">Let’s Code!</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-81af-a51e-d2da339b71fa">Code Block: Repeat/While with Condition</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-8141-95e6-d839743072ae">Code Block: Turn Simultaneously and Turn Sequentially</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-818b-90d6-dd1f384c456f">Another Example: Loop skills</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-81d7-8441-f5d023696e90">Project Takeaways</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2dd7eabe-f824-81de-9269-e56dcfc27cd4">You-Try:</a></div></nav><p id="2dd7eabe-f824-8191-9258-c91f685fc869" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-81a0-86e4-fc0395b977a2" class="" dir="auto">Video Tutorial with Petoi Coding Blocks to Illustrate the Workflow</h3><figure id="2dd7eabe-f824-814c-ac89-f717cba8b64f" dir="ltr"><div class="source"><a href="https://www.youtube.com/watch?v=6euhRYrWdRY&amp;list=PLHMFXft_rV6POrzm8O12Nybdy1-FS1ymg&amp;index=5&amp;ab_channel=PetoiCamp">https://www.youtube.com/watch?v=6euhRYrWdRY&amp;list=PLHMFXft_rV6POrzm8O12Nybdy1-FS1ymg&amp;index=5&amp;ab_channel=PetoiCamp</a></div></figure><p id="2dd7eabe-f824-817d-9dff-d461a76b2246" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-81ae-96da-eed554fc3026" class="" dir="auto">Thinking About the Task</h3><p id="2dd7eabe-f824-81e2-8486-ce2a645a8aa9" class="" dir="auto">Let’s teach Bittle X to do repetitive motions by using a loop.</p><p id="2dd7eabe-f824-8186-a926-fa5d7abf7d0e" class="" dir="auto">In this project, we will make Bittle X’s head move back and forth using a while loop (a <code>repeat</code> block).</p><p id="2dd7eabe-f824-810a-b7e4-e463a5d0c694" class="" dir="auto">
+</p><h3 id="33e7eabe-f824-8019-a829-fbd7dba110b9" class="" dir="auto">Initial Setup</h3><p id="33e7eabe-f824-80c6-8ccd-c5630e0b4b5a" class="" dir="auto">Be sure to make sure Web Coding Blocks are set up:</p><p id="33e7eabe-f824-80f0-b58f-c9155ed6f0be" class="" dir="auto"><a href="https://docs.petoi.com/web-block-base-programming/petoi-web-coding-blocks">https://docs.petoi.com/web-block-base-programming/petoi-web-coding-blocks</a></p><h3 id="2dd7eabe-f824-81f5-b6bf-d7b9e11605ed" class="" dir="auto">Let’s Code!</h3><h3 id="2dd7eabe-f824-81af-a51e-d2da339b71fa" class="" dir="auto">Code Block: Repeat/While with Condition</h3><p id="2dd7eabe-f824-81ef-a599-c73b8f44a104" class="" dir="auto">In previous projects, we did a <code>repeat</code>block. This time, we will put a new kind of statement in the block: a condition. As a preview, the final code should look like this: </p><figure id="2dd7eabe-f824-8126-bf8c-de30a452d460" class="image" data-notion-image="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-01-03_at_10.08.21_PM.png" dir="ltr"><a href="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-01-03_at_10.08.21_PM.png"><img style="width:643.9583740234375px" src="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-01-03_at_10.08.21_PM.png"/></a></figure><p id="2dd7eabe-f824-81df-870a-cba22ac2b3a6" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81cb-8209-ff38e9faf204" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81f4-97b2-e9e0a38688e1" class="" dir="auto">First, set up the program with these blocks. We have a couple of <code>repeat</code>blocks that will move the head back and forth.</p><p id="2dd7eabe-f824-8182-9b23-d90bfa1b2c2b" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81c8-bf97-dd659edfd888" class="" dir="auto">We also set up a new variable called <code>Angle</code>. </p><p id="2dd7eabe-f824-8180-b4a6-c83ebf169daa" class="" dir="auto">Set the variable to <code>-30</code> .</p><figure id="2dd7eabe-f824-8159-bc00-ee8c5cbe6454" class="image" data-notion-image="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-01-03_at_10.08.46_PM.png" dir="ltr"><a href="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-01-03_at_10.08.46_PM.png"><img style="width:271.97918701171875px" src="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-01-03_at_10.08.46_PM.png"/></a></figure><p id="2dd7eabe-f824-817c-92c3-e66d3102b9ba" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81a2-a0ad-f0a83fcde679" class="" dir="auto">Then, add these blocks:</p><figure id="2de7eabe-f824-805b-87fc-c006a96165d1" class="image" data-notion-image="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-01-03_at_10.09.34_PM.png" dir="ltr"><a href="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-01-03_at_10.09.34_PM.png"><img style="width:588.96875px" src="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-01-03_at_10.09.34_PM.png"/></a></figure><p id="2dd7eabe-f824-813a-9ef8-f60eab2de4f7" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81cd-b4f3-fc10ef346fb5" class="" dir="auto">So far, we have a variable setting the angle to be <code>-30</code> degrees. For context, the head is at <code>0</code> degrees when it’s looking straight ahead.</p><p id="2dd7eabe-f824-8141-86d0-ed6dce4bf186" class="" dir="auto">
+</p><p id="2dd7eabe-f824-81a1-bddd-f445d27d82b5" class="" dir="auto">What happens now? </p><p id="2dd7eabe-f824-81ef-ac2a-de5dd99645d3" class="" dir="auto">We want the head to turn. We made a <code>repeat</code>block where the head should turn to the variable <code>angle</code>. </p><p id="2dd7eabe-f824-8114-921f-f200654f2bab" class="" dir="auto">The next step is to update the angle every time the code runs. This means that the angle will increase by 10 degrees each time. It will keep doing this until the angle hits <code>30</code>. Add the following blocks:</p><figure id="2dd7eabe-f824-81ba-9b97-edc445800f87" class="image" data-notion-image="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-01-03_at_10.09.54_PM.png" dir="ltr"><a href="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-01-03_at_10.09.54_PM.png"><img style="width:627.951416015625px" src="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-01-03_at_10.09.54_PM.png"/></a></figure><p id="2dd7eabe-f824-814f-8d25-dea5e4b69bfd" class="" dir="auto">This allows the head to move from <code>-30</code> degrees to <code>30</code> degrees.</p><p id="2dd7eabe-f824-8131-bd8c-c97edae54d8d" class="" dir="auto">Next, let’s do the same for turning the head the opposite way: from <code>30</code> to <code>-30</code>. Add the following blocks:</p><figure id="2de7eabe-f824-80e1-9c7b-f8363f09ea67" class="image" data-notion-image="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-01-03_at_10.10.08_PM.png" dir="ltr"><a href="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-01-03_at_10.10.08_PM.png"><img style="width:588.984375px" src="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-01-03_at_10.10.08_PM.png"/></a></figure><p id="2dd7eabe-f824-8185-841a-e64baa2139d7" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8131-bc9a-c47c263b7a0b" class="" dir="auto">
+</p><p id="2dd7eabe-f824-812b-bff5-f2f09202cbac" class="" dir="auto">Press <code>Run</code>. Bittle X turns its head from one side to the other, and then goes back to looking straight ahead.</p><p id="2dd7eabe-f824-8193-8c54-c7976d45f93c" class="" dir="auto">Next, we can add more motion. </p><h3 id="2dd7eabe-f824-8141-95e6-d839743072ae" class="" dir="auto">Code Block: Turn Simultaneously and Turn Sequentially</h3><p id="2dd7eabe-f824-8139-b855-ca092a0e96aa" class="" dir="auto">Try moving 4 different joints at the same time using the code block. Here is an example, but you can try your own:</p><figure id="2dd7eabe-f824-810e-9a6b-f9d5e7d72d5a" class="image" data-notion-image="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-05-06_at_10.41.46_AM.png" dir="ltr"><a href="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-05-06_at_10.41.46_AM.png"><img style="width:709.9479370117188px" src="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-05-06_at_10.41.46_AM.png"/></a></figure><p id="2dd7eabe-f824-8182-b39f-edce4b89bdd9" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8100-adc7-cfc46655fd12" class="" dir="auto">Press <code>Run</code>. Bittle X should move its head, then do a motion where the front legs move at the same time.</p><p id="2dd7eabe-f824-81e2-81b0-e77f9e7e3c8b" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8144-ac3b-d8f211479f7e" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-818b-90d6-dd1f384c456f" class="" dir="auto">Another Example: Loop skills</h3><p id="2dd7eabe-f824-817c-8624-ed83cda20755" class="" dir="auto">Try this code:</p><figure id="2dd7eabe-f824-8199-9409-e7492fbd5624" class="image" data-notion-image="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-05-06_at_10.42.10_AM.png" dir="ltr"><a href="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-05-06_at_10.42.10_AM.png"><img style="width:432px" src="Project%20Move%20Bittle%20X%E2%80%99s%20Head%20and%20Joints%20with%20Loops/Screenshot_2026-05-06_at_10.42.10_AM.png"/></a></figure><p id="2dd7eabe-f824-8130-8da7-dacd1a92456f" class="" dir="auto">
+</p><p id="2dd7eabe-f824-811e-b68b-f45f3c0dc176" class="" dir="auto">Try pressing <code>Run</code>. This code will have Bittle X stand up, sit, and say hi three times. Then the program repeats. This uses a loop for the whole program — notice how most of the program is completely “nested” in the loop. A lot of the code is put into the <code>while true</code> port. The <code>while true</code> means that this code runs forever. </p><p id="2dd7eabe-f824-81a4-a492-e2db0d55d76f" class="" dir="auto">  </p><h3 id="2dd7eabe-f824-81d7-8441-f5d023696e90" class="" dir="auto">Project Takeaways</h3><ul id="2dd7eabe-f824-813f-9930-eda7e4560762" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The <code>repeat until</code> block allows us to move while a condition is true.</li></ul><ul id="2dd7eabe-f824-817b-a021-f6f1ede5ba41" class="bulleted-list" dir="auto"><li style="list-style-type:disc">We can set variables to put into the <code>repeat</code>  blocks, and we can add or subtract each time the code runs.</li></ul><p id="2dd7eabe-f824-8125-a339-e73f5151efba" class="" dir="auto">
+</p><p id="2dd7eabe-f824-8190-9f66-f1b08d6d7dc2" class="" dir="auto">
+</p><h3 id="2dd7eabe-f824-81de-9269-e56dcfc27cd4" class="" dir="auto">You-Try:</h3><p id="2dd7eabe-f824-81b8-9ddb-c0b82451d761" class="" dir="auto">Pet Trick - Bittle X is trained to do a unique pet trick. Try making your own unique pet trick, but with the <code>repeat</code> , <code>variable</code>, and a way to increment the variable.</p><p id="2dd7eabe-f824-8148-b7c2-eedd157695e0" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
