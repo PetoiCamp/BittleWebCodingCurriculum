@@ -97,6 +97,7 @@ Uses Petoi's [Pose2Paw](https://github.com/PetoiCamp/Pose2Paw) app: a webcam tra
 - Why it works: the servos report their position, so the robot can "feel" where its legs are.
 - Project 5.1 **Teach a Trick**: record a wave, a bow and a stretch.
 - Project 5.2 **Puppet Show**: groups record moves, then perform a short story.
+- Project 5.3 **Hand-Made Walk**: record a walking step by hand, then replay it. Does it move forward or fall? Use the gait chart and support triangle from Unit 4 to explain why.
 - Go further: record a move, then rebuild the same move with joint blocks. Which is faster to make? Which is more exact?
 - Go further: open a recorded move in Skill Composer (Petoi Desktop App) and edit it step by step. Nauči Kod's students started with Skill Composer to see "how motion works step by step".
 
