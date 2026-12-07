@@ -50,9 +50,11 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 ### Unit 2: First Tricks with Blocks (adapted from Bittle X Topic 3) · Act
 
 - Project 2.1 **Moody Quaddle**: show a mood with the face screen, a sound and a move.
-- Project 2.2 **Dance Choreography**: sequence built-in skills into a dance.
-- Project 2.3 **Random Skills**: let Quaddle surprise you (random numbers).
+- Project 2.2 **Compose a Melody**: write "Twinkle, Twinkle" with the music blocks. Notes are numbers (14 = middle C, +1 = a half step, +2 = a whole step) and durations are fractions of a second (4 = ¼ second). Based on Petoi's [Melody Creation guide](https://guide.petoi.com/applications/melody-creation).
+- Project 2.3 **Sing and Dance**: Quaddle plays a song while it dances (it can play music and move at the same time). The moves don't follow the beat on their own, so students add up the note durations to get the song's length and plan moves to fit.
+- Project 2.4 **Random Skills**: let Quaddle surprise you (random numbers).
 - Go further: make the dance repeat with a loop and change speed each time.
+- Go further: move a whole song up or down by adding the same number to every note. Why does +12 sound like the same note, only higher?
 
 ### Unit 3: Joints and Moves (adapted from Bittle X Topic 4) · Act
 
@@ -106,14 +108,15 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 - Project 6.1 **Ask and Move**: ask Quaddle to do a trick, and watch it pick the right skill.
 - Project 6.2 **Robot Rules**: what should a robot do when it doesn't understand? Write the class rules.
 - AI literacy: AI can be wrong; what the robot hears, and where it goes; turn off the AI core and nothing is recorded.
+- Project 6.3 **AI Composer**: the teacher asks an AI chatbot for a melody in Petoi's number format, and the class plays it on Quaddle. Does it sound right? Fix the wrong notes by ear: AI output needs checking.
 - Go further: plan a voice command for a move you recorded in Unit 4.
 - Go further: run AI on your own device with Petoi's [opencat-gemma](https://github.com/PetoiCamp/opencat-gemma), which runs Google Gemma on a phone or laptop and controls Quaddle with nothing sent to the cloud. Compare it with cloud AI: which is faster? Which keeps your voice private?
 
 ### Unit 7: Sensors and AI Vision (adapted from Bittle X Topics 5–9) · Sense, Think
 
 **Built-in sensors on every model (core):**
-- Project 7.1 **Sleepy Guard**: sleep until the PIR sensor sees motion, then wake and bark (Bittle X Topic 5).
-- Project 7.2 **Pet Me**: react to the touch buttons on the back of the cover, happy for a pat, grumpy for a poke (adapted from Bittle X Topic 6).
+- Project 7.1 **Sleepy Guard**: sleep until the PIR sensor sees motion, then wake and bark, or play an alarm tune (Bittle X Topic 5).
+- Project 7.2 **Pet Me**: react to the touch buttons on the back of the cover, happy for a pat (with a happy tune), grumpy for a poke (adapted from Bittle X Topic 6).
 - Project 7.3 **Tip Me Over**: the built-in gyroscope senses when Quaddle tilts or falls; watch it recover. Try the same thing with RECOVER in the simulator (Unit 8).
 
 **Petoi AI vision module (add-on, every model):** an AI camera that recognizes people, human and animal faces, postures, gestures and 80 kinds of objects. Students can also train their own model in the browser with SenseCraft AI.
@@ -125,7 +128,7 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 - Project 7.6 **Follow the Light**: the head turns toward a flashlight (Bittle X Topic 7).
 - Project 7.7 **Personal Space**: back away when something gets too close (Bittle X Topic 8).
 - Project 7.8 **Bark Patrol**: react to hand gestures (Bittle X Topic 9).
-- Project 7.9 **Too Loud!**: react when the room gets loud, like a clap or a shout (the sound sensor measures loudness only, not words).
+- Project 7.9 **Too Loud!**: react when the room gets loud, like a clap or a shout, and answer with a melody (the sound sensor measures loudness only, not words).
 
 ### Unit 8: Practice in a Simulator (new) · Think, Act
 
@@ -142,6 +145,7 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 ### Unit 9: Final Projects (adapted from Bittle X Topic 10)
 
 - Beginner, medium and advanced project ideas that combine units (for example a recorded move triggered by a voice command, or a Pose2Paw race).
+- Project idea **Robot Band**: several Quaddles each play one part of a song, with a dance.
 - What real teams built with Quaddle and Bittle, for inspiration: Pose2Paw (Petoi); Family Petoi, where Quaddle walks to a water bottle when asked, and Bolt (both from a Google Gemma hackathon); Nauči Kod's sorting robot.
 - Demo day: each group presents what they built and what went wrong.
 
