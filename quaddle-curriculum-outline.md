@@ -9,7 +9,7 @@
 | Question | Decision |
 |---|---|
 | Baseline robot | **Quaddle Buddy**: Learn & Replay, voice AI, a PIR motion sensor and touch buttons on the back of the cover |
-| Sensors | Core: Buddy's PIR and back touch buttons. Add-on: the **Petoi AI vision module** ($39), which works on Buddy and Scout. Optional: the radar head, on **Quaddle Scout** or on Builder Plus with a radar head (Builder Plus + radar head = Scout without AI). It carries the sensor module (light, distance, gesture, loudness) and turns the head (a fifth servo that turns the head) |
+| Sensors | Core: Buddy's PIR and back touch buttons. Add-on: the **Petoi AI vision module** ($39), which works on Buddy and Scout. Optional: the radar head, on **Quaddle Scout** or on Builder Plus with a radar head (Builder Plus + radar head = Scout without AI). It carries the sensor module (light, distance, gesture, loudness) and is turned by a fifth servo |
 | Length | **Modular units**, with suggested 6-, 8- and 12-week paths |
 | Grades | **One path**; each lesson ends with a "Go further" challenge for grades 6–8 |
 | Coding tool | **Petoi Web Coding Blocks** only (code.petoi.com, runs on Chromebooks) |
