@@ -42,12 +42,39 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 ### Unit 1: Meet Quaddle (adapted from Bittle X Topics 1–2) · Sense, Think, Act
 
 - Build Quaddle: the body snaps together and 4 screws hold the legs; no soldering.
-- Parts: the motion chip (moves the legs), the AI chip (voice), one face screen, four servos (one joint per leg).
+- What physical AI is: a robot that **senses**, **thinks** and **acts**. Quaddle's parts each do one of these jobs.
+
+**Quaddle's parts, sorted by job:**
+
+| Job | Part | What it does | Models |
+|---|---|---|---|
+| Sense | Gyroscope | Feels tilting and falling, so Quaddle can keep its balance and get back up | All |
+| Sense | PIR motion sensor | Notices when someone moves nearby | All |
+| Sense | Touch buttons on the back of the cover | Feel a pat or a poke | All |
+| Sense | Microphone | Hears your voice | Buddy, Scout |
+| Sense | Sensor module on the radar head | Light, distance, hand gestures and loudness | Scout, or Builder Plus with a radar head |
+| Sense | AI vision module (add-on) | A camera that recognizes people, faces and objects | All |
+| Think | Motion chip (ESP32-S3) | Runs Quaddle's main program (OpenCat): reads the sensors, runs your code, and tells the servos where to go | All |
+| Think | AI chip (ESP32-S3) | Listens and talks, connects to an AI service over Wi-Fi, and sends commands to the motion chip | Buddy, Scout |
+| Act | Four leg servos | Small motors, one per leg, each turning the shoulder and knee together. They also report their position, which is how Learn & Replay works | All |
+| Act | Fifth servo | Turns the radar head | Scout, or Builder Plus with a radar head |
+| Act | Face screen | Shows Quaddle's face and moods | To confirm per model |
+| Act | Buzzer | Plays beeps and melodies | All |
+| Act | Toe wheels | Let Quaddle glide | All |
+| Power | Battery | Swappable, charges by USB-C | All |
+
+**How the parts work together** (follow one message through the robot):
+- **Pat its back:** touch button (sense) → motion chip decides "happy!" (think) → face screen smiles, buzzer plays a tune, legs wiggle (act).
+- **Say "shake hands":** microphone (sense) → AI chip and the AI service understand you (think) → the AI chip sends a command over a wire to the motion chip → servos move the leg (act).
+- **Why two chips?** The motion chip keeps the legs moving smoothly while the AI chip listens and talks. One switch picks the AI chip or a Raspberry Pi Zero as the "big brain"; turn the AI chip off and nothing is recorded.
+
+**Activities:**
+- Project 1.1 **Parts Map**: find each part on your robot and label a diagram with sense, think or act.
+- Project 1.2 **Be the Robot**: role-play a message. Students act as the touch button, the motion chip and the servos, passing message cards from sense to think to act. Add the microphone and AI chip for Buddy and Scout.
 - Set up: update the firmware, connect to Web Coding Blocks by USB or Bluetooth, troubleshoot.
 - First win (5 minutes): teach Quaddle a wave by moving its leg by hand, then replay it. Unit 5 goes deeper.
 - At home: open the [Quaddle Simulator](https://www.petoi.com/pages/quaddle-robot-dog-simulator) in a browser, no robot needed. Make it STAND, walk with W A S D, fall, then RECOVER.
-- What physical AI is: a robot that **senses** (camera, microphone, gyroscope, touch), **thinks** (a program or an AI model) and **acts** (its motors). Quaddle does all three.
-- Go further: compare Quaddle (one joint per leg) with Bittle X (two joints per leg). What can each do?
+- Go further: compare Quaddle (one joint per leg) with Bittle X (two joints per leg). What can each do? Why does a robot that listens and walks at the same time use two chips?
 
 ### Unit 2: First Tricks with Blocks (adapted from Bittle X Topic 3) · Act
 
