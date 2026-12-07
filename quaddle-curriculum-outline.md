@@ -54,15 +54,14 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 - Project 2.3 **Random Skills**: let Quaddle surprise you (random numbers).
 - Go further: make the dance repeat with a loop and change speed each time.
 
-### Unit 3: How Legs Make a Walk (adapted from Bittle X Topic 4) · Act
+### Unit 3: Joints and Moves (adapted from Bittle X Topic 4) · Act
 
-- What joints and angles are; the joint blocks.
-- Gaits: walk, trot and bound, and how leg timing makes each one.
+- What joints and angles are; the joint blocks. Quaddle has one joint per leg, which drives both the shoulder and the knee.
 - Project 3.0 **Moves Quaddle Can Do**: walk, strafe sideways, spin in place and glide on its toe wheels. Which one is fastest? Which needs the most room?
 - Project 3.1 **Joint Loops**: move each leg with loops.
 - Project 3.2 **Obstacle Course**: walk and turn around objects.
 - Project 3.3 (radar head: Scout, or Builder Plus with a radar head) **Radar Head Scan**: turn the radar head with loops, like a lookout (adapted from Bittle X Project 4.1).
-- Go further: time each gait over 1 meter and graph the results.
+- Go further: time each built-in move over 1 meter and graph the results.
 
 ### Unit 4: Learn & Replay, Puppeteering (new; replaces Bittle X Topic 4.5 Skill Composer) · Act
 
@@ -73,15 +72,23 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 - Go further: record a move, then rebuild the same move with joint blocks. Which is faster to make? Which is more exact?
 - Go further: open a recorded move in Skill Composer (Petoi Desktop App) and edit it step by step. Nauči Kod's students started with Skill Composer to see "how motion works step by step".
 
-### Unit 5: Pose2Paw, Your Body Is the Controller (new) · Sense, Act
+### Unit 5: How Four Legs Work Together, with Pose2Paw (new) · Sense, Act
 
-Uses Petoi's [Pose2Paw](https://github.com/PetoiCamp/Pose2Paw) app: a webcam tracks you, and your elbows and knees (or two fingers on each hand) drive Quaddle's four legs.
+**Goal:** students learn how a quadruped coordinates its four legs to move. A gait is a timing pattern: which legs move together, and in what order. Students find the patterns with their own bodies, then code them.
 
-- What computer vision is: the camera finds your joints and draws a skeleton.
-- Project 5.1 **Magic Fingers**: index fingers move the front legs, middle fingers the back legs.
-- Project 5.2 **Find the Gait**: discover walk, trot and bound by moving in the right rhythm.
-- Project 5.3 **Follow Me**: Body Follow mode; Quaddle's eyes follow you and it steps toward you.
-- Go further: race two robots with two players. What rhythm wins? Why?
+Uses Petoi's [Pose2Paw](https://github.com/PetoiCamp/Pose2Paw) app: a webcam tracks you, and your elbows and knees (or two fingers on each hand) drive Quaddle's four legs, one joint each.
+
+- The three gaits:
+  - **Walk:** one leg swings at a time while three feet stay on the ground (a tripod), so it's slow but stable.
+  - **Trot:** diagonal legs move together (front left with back right, then front right with back left).
+  - **Bound:** the front pair moves, then the back pair. Fast, but harder to balance.
+- Warm-up, no robot: groups of four students, each one is a leg. Act out a walk, a trot and a bound to a clapped beat.
+- How Pose2Paw senses you: the camera finds your joints and draws a skeleton (computer vision), all on the computer, with no video sent anywhere.
+- Project 5.1 **Magic Fingers**: learn the controls. Index fingers move the front legs, middle fingers the back legs.
+- Project 5.2 **Find the Gait**: make Quaddle walk, trot and bound by moving in the right rhythm. Fill in a gait chart: which legs moved together, and in what order?
+- Project 5.3 **Code the Gait**: rebuild the gait you found in Web Coding Blocks with the joint blocks and loops from Unit 3. Disconnect Pose2Paw from the robot first; the two apps can't share the connection (to confirm).
+- Go further: measure how far each gait goes in 10 seconds, by body and by code. Change the angles and timing in your code to make it faster. Which gait is fastest? Which is most stable? Why?
+- Extra: race two robots with two players, or try Body Follow, where Quaddle's eyes follow you and it steps toward you.
 
 ### Unit 6: Talk to Quaddle, Voice AI (new) · Sense, Think, Act
 
