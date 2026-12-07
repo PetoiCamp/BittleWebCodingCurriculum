@@ -15,7 +15,7 @@
 | Coding tool | **Petoi Web Coding Blocks** only (code.petoi.com, runs on Chromebooks) |
 | Voice AI | **Platform-neutral**: teach the ideas, with setup steps for **Tuya** and **Xiaozhi**. Turning off the AI core disables all recording |
 | Pose2Paw | Schools host it themselves or run it on localhost |
-| Simulation | Petoi's **Quaddle Simulator** ([petoi.com/pages/quaddle-robot-dog-simulator](https://www.petoi.com/pages/quaddle-robot-dog-simulator)): control mode for everyone, coding mode for grades 6–8. Plus parts of Datawhale's *Dive into Embodied AI* (supported by the AMD University Program), translated by Petoi |
+| Simulation | Petoi's **Quaddle Simulator** ([petoi.com/pages/quaddle-robot-dog-simulator](https://www.petoi.com/pages/quaddle-robot-dog-simulator)): introduced in Unit 1 so students can practice at home, with short at-home tasks in Units 1–5; control mode for everyone, coding mode for grades 6–8. Plus parts of Datawhale's *Dive into Embodied AI* (supported by the AMD University Program), translated by Petoi |
 | Where it lives | learning.petoi.com/quaddle, built the same way as the Bittle X pages |
 | Big idea | **Physical AI = sense, think, act.** Every unit is tagged with the part it teaches |
 | Standards | Same as the Bittle X course: California CS standards, grades 3–5 and 6–8 |
@@ -24,7 +24,7 @@
 
 Every project page keeps the Bittle X structure, so teachers who know that course can pick this one up. Each unit also carries a tag, **Sense**, **Think** or **Act**, so students see where it fits in physical AI:
 
-What You'll Learn → Video → Thinking About the Task → Initial Setup → Let's Code! (Tasks 1–2) → Project Takeaways → You-Try → **Go further (grades 6–8)** → Standards Alignment
+What You'll Learn → Video → Thinking About the Task → Initial Setup → Let's Code! (Tasks 1–2) → Project Takeaways → You-Try → **At home (simulator, optional)** → **Go further (grades 6–8)** → Standards Alignment
 
 ## Units
 
@@ -45,6 +45,7 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 - Parts: the motion chip (moves the legs), the AI chip (voice), one face screen, four servos (one joint per leg).
 - Set up: update the firmware, connect to Web Coding Blocks by USB or Bluetooth, troubleshoot.
 - First win (5 minutes): teach Quaddle a wave by moving its leg by hand, then replay it. Unit 5 goes deeper.
+- At home: open the [Quaddle Simulator](https://www.petoi.com/pages/quaddle-robot-dog-simulator) in a browser, no robot needed. Make it STAND, walk with W A S D, fall, then RECOVER.
 - What physical AI is: a robot that **senses** (camera, microphone, gyroscope, touch), **thinks** (a program or an AI model) and **acts** (its motors). Quaddle does all three.
 - Go further: compare Quaddle (one joint per leg) with Bittle X (two joints per leg). What can each do?
 
@@ -54,6 +55,7 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 - Project 2.2 **Compose a Melody**: write "Twinkle, Twinkle" with the music blocks. Notes are numbers (14 = middle C, +1 = a half step, +2 = a whole step) and durations are fractions of a second (4 = ¼ second). Based on Petoi's [Melody Creation guide](https://guide.petoi.com/applications/melody-creation).
 - Project 2.3 **Sing and Dance**: Quaddle plays a song while it dances (it can play music and move at the same time). The moves don't follow the beat on their own, so students add up the note durations to get the song's length and plan moves to fit.
 - Project 2.4 **Random Skills**: let Quaddle surprise you (random numbers).
+- At home: type built-in skill commands into the simulator, such as `ksit` (sit) and `kbalance` (stand), and plan tomorrow's dance.
 - Go further: make the dance repeat with a loop and change speed each time.
 - Go further: move a whole song up or down by adding the same number to every note. Why does +12 sound like the same note, only higher?
 
@@ -63,6 +65,7 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 - Project 3.0 **Moves Quaddle Can Do**: walk, strafe sideways, spin in place and glide on its toe wheels. Which one is fastest? Which needs the most room?
 - Project 3.1 **Joint Loops**: move each leg with loops.
 - Project 3.2 **Obstacle Course**: walk and turn around objects.
+- At home: drive the virtual Quaddle through a route with W A S D, then try a joint command such as `m0 -30 0 30` and see which leg moves.
 - Project 3.3 (radar head: Scout, or Builder Plus with a radar head) **Radar Head Scan**: turn the radar head with loops, like a lookout (adapted from Bittle X Project 4.1).
 - Go further: time each built-in move over 1 meter and graph the results.
 
@@ -89,6 +92,7 @@ Uses Petoi's [Pose2Paw](https://github.com/PetoiCamp/Pose2Paw) app: a webcam tra
 - Project 4.2 **Find the Gait**: make Quaddle walk, trot and bound by moving in the right rhythm. Fill in a gait chart: which legs were on the ground at each beat?
 - Project 4.3 **Why Did It Fall?**: break the pattern on purpose, such as lifting both left legs together. What happens? Use the support triangle to explain it.
 - Go further: rebuild one gait in Web Coding Blocks with the joint blocks and loops from Unit 3, using your gait chart as the plan. Pose2Paw and Web Coding Blocks are separate apps, so disconnect Pose2Paw from the robot first. Then measure how far each gait goes in 10 seconds and explain the speed vs stability trade-off.
+- At home: walk the virtual Quaddle forward slowly and watch its legs. Which legs move together? Fill in a gait chart.
 - Extra: race two robots with two players, or try Body Follow, where Quaddle's eyes follow you and it steps toward you.
 
 ### Unit 5: Learn & Replay, Puppeteering (new; replaces Bittle X Topic 4.5 Skill Composer) · Act
@@ -100,6 +104,7 @@ Uses Petoi's [Pose2Paw](https://github.com/PetoiCamp/Pose2Paw) app: a webcam tra
 - Project 5.2 **Puppet Show**: groups record moves, then perform a short story.
 - Project 5.3 **Hand-Made Walk**: record a walking step by hand, then replay it. Does it move forward or fall? Use the gait chart and support triangle from Unit 4 to explain why.
 - Project 5.4 **My Moves in Code**: save your recorded moves, then call them from Web Coding Blocks in a routine, such as a dance made only of your own moves set to a melody from Unit 2.
+- At home: in the simulator, try the same trick by typing commands, and compare it with the move you made by hand.
 - Go further: call the same saved move from Python. Same move, different language.
 - Go further: record a move, then rebuild the same move with joint blocks. Which is faster to make? Which is more exact?
 - Go further: open a recorded move in Skill Composer (Petoi Desktop App) and edit it step by step. Nauči Kod's students started with Skill Composer to see "how motion works step by step".
@@ -122,7 +127,7 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 **Built-in sensors on every model (core):**
 - Project 7.1 **Sleepy Guard**: sleep until the PIR sensor sees motion, then wake and bark, or play an alarm tune (Bittle X Topic 5).
 - Project 7.2 **Pet Me**: react to the touch buttons on the back of the cover, happy for a pat (with a happy tune), grumpy for a poke (adapted from Bittle X Topic 6).
-- Project 7.3 **Tip Me Over**: the built-in gyroscope senses when Quaddle tilts or falls; watch it recover. Try the same thing with RECOVER in the simulator (Unit 8).
+- Project 7.3 **Tip Me Over**: the built-in gyroscope senses when Quaddle tilts or falls; watch it recover. Try the same thing with RECOVER in the simulator.
 
 **Petoi AI vision module (add-on, every model):** an AI camera that recognizes people, human and animal faces, postures, gestures and 80 kinds of objects. Students can also train their own model in the browser with SenseCraft AI.
 - Project 7.4 **I See You**: Quaddle reacts when it sees a person or a face.
@@ -135,10 +140,12 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 - Project 7.8 **Bark Patrol**: react to hand gestures (Bittle X Topic 9).
 - Project 7.9 **Too Loud!**: react when the room gets loud, like a clap or a shout, and answer with a melody (the sound sensor measures loudness only, not words).
 
-### Unit 8: Practice in a Simulator (new) · Think, Act
+### Unit 8: Simulators, Going Deeper (new) · Think, Act
+
+Students have used the Quaddle Simulator at home since Unit 1. This unit asks why engineers simulate, and compares simulation with the real robot.
 
 - Why robots practice in simulation first: it's free, fast and nothing breaks.
-- **Petoi's [Quaddle Simulator](https://www.petoi.com/pages/quaddle-robot-dog-simulator)**, in class or at home, no robot needed. It opens in control mode (the code pane is hidden): STAND, RECOVER, W A S D to walk and turn, and typed commands such as `ksit` or `kwkF`. Its "Your First Hour" lessons can be reused here.
+- **Petoi's [Quaddle Simulator](https://www.petoi.com/pages/quaddle-robot-dog-simulator)**, no robot needed. It opens in control mode (the code pane is hidden): STAND, RECOVER, W A S D to walk and turn, and typed commands such as `ksit` or `kwkF`. Its "Your First Hour" lessons can be reused here.
 - **Datawhale's [Dive into Embodied AI](https://github.com/datawhalechina/dive-into-embodied-ai)** (supported by the AMD University Program): Petoi translates selected parts, starting with its browser lab, where students push Quaddle and watch a trained walking program recover.
 - Project 8.1 **Stand, Fall, Recover**: make the virtual Quaddle stand, walk, fall and recover.
 - Project 8.2 **Push Test**: push the simulated robot in Datawhale's lab. When does it fall? Why?
@@ -164,7 +171,7 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 | Path | Units |
 |---|---|
 | 6 weeks | 1, 2, 3, 5, 7 (built-in sensors), 9 (Unit 4 needs webcam laptops, so the short path skips it) |
-| 8 weeks | 1, 2, 3, 4, 5, 6, 7 (built-in sensors), 9; Unit 8's simulator as homework |
+| 8 weeks | 1, 2, 3, 4, 5, 6, 7 (built-in sensors), 9; the simulator as homework throughout |
 | 12 weeks | All units, including the AI vision module and radar head projects; longer units take 2 weeks |
 
 ## What changes from the Bittle X course
