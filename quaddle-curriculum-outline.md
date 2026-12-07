@@ -74,20 +74,27 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 
 ### Unit 5: How Four Legs Work Together, with Pose2Paw (new) · Sense, Act
 
-**Goal:** students learn how a quadruped coordinates its four legs to move. A gait is a timing pattern: which legs move together, and in what order. Students find the patterns with their own bodies, then code them.
+**Goal:** students understand the gait mechanism of a quadruped: how it coordinates four legs to move without falling over. They feel it with their own bodies through Pose2Paw, then explain it.
 
 Uses Petoi's [Pose2Paw](https://github.com/PetoiCamp/Pose2Paw) app: a webcam tracks you, and your elbows and knees (or two fingers on each hand) drive Quaddle's four legs, one joint each.
 
-- The three gaits:
-  - **Walk:** one leg swings at a time while three feet stay on the ground (a tripod), so it's slow but stable.
-  - **Trot:** diagonal legs move together (front left with back right, then front right with back left).
-  - **Bound:** the front pair moves, then the back pair. Fast, but harder to balance.
-- Warm-up, no robot: groups of four students, each one is a leg. Act out a walk, a trot and a bound to a clapped beat.
-- How Pose2Paw senses you: the camera finds your joints and draws a skeleton (computer vision), all on the computer, with no video sent anywhere.
-- Project 5.1 **Magic Fingers**: learn the controls. Index fingers move the front legs, middle fingers the back legs.
-- Project 5.2 **Find the Gait**: make Quaddle walk, trot and bound by moving in the right rhythm. Fill in a gait chart: which legs moved together, and in what order?
-- Project 5.3 **Code the Gait**: rebuild the gait you found in Web Coding Blocks with the joint blocks and loops from Unit 3. Pose2Paw and Web Coding Blocks are separate apps that don't connect to each other, so disconnect Pose2Paw from the robot before connecting Web Coding Blocks.
-- Go further: measure how far each gait goes in 10 seconds, by body and by code. Change the angles and timing in your code to make it faster. Which gait is fastest? Which is most stable? Why?
+**Key ideas:**
+- **Stance and swing:** at any moment, each leg is either pushing on the ground (stance) or moving forward in the air (swing).
+- **Support:** a robot stays up when its body's weight is over the area between the feet on the ground. Three feet down make a stable triangle; two feet down is a balancing act.
+- **Timing:** a gait is a timing pattern, meaning which legs swing together and in what order.
+- **Speed vs stability:** more legs in the air means faster, but harder to balance.
+
+**The three gaits:**
+- **Walk:** one leg swings at a time while three stay down (a tripod). Slow, but always stable.
+- **Trot:** diagonal legs swing together (front left with back right, then front right with back left). Faster; two feet down at a time.
+- **Bound:** the front pair, then the back pair. Fastest, and hardest to balance.
+
+**Activities:**
+- Warm-up, no robot: groups of four students, each one is a leg. Act out a walk, a trot and a bound to a clapped beat. Who's on the ground at each beat?
+- Project 5.1 **Magic Fingers**: learn the controls. Index fingers move the front legs, middle fingers the back legs. (How Pose2Paw senses you: the camera finds your joints and draws a skeleton, on the computer, with no video sent anywhere.)
+- Project 5.2 **Find the Gait**: make Quaddle walk, trot and bound by moving in the right rhythm. Fill in a gait chart: which legs were on the ground at each beat?
+- Project 5.3 **Why Did It Fall?**: break the pattern on purpose, such as lifting both left legs together. What happens? Use the support triangle to explain it.
+- Go further: rebuild one gait in Web Coding Blocks with the joint blocks and loops from Unit 3, using your gait chart as the plan. Pose2Paw and Web Coding Blocks are separate apps, so disconnect Pose2Paw from the robot first. Then measure how far each gait goes in 10 seconds and explain the speed vs stability trade-off.
 - Extra: race two robots with two players, or try Body Follow, where Quaddle's eyes follow you and it steps toward you.
 
 ### Unit 6: Talk to Quaddle, Voice AI (new) · Sense, Think, Act
