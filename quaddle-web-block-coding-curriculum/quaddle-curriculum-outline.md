@@ -65,7 +65,7 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 **How the parts work together** (follow one message through the robot):
 - **Pat its back:** touch button (sense) → motion chip decides "happy!" (think) → face screen smiles, buzzer plays a tune, legs wiggle (act).
 - **Say "shake hands":** microphone (sense) → AI chip and the AI service understand you (think) → the AI chip sends a command over a wire to the motion chip → servos move the leg (act).
-- **Why two chips?** The motion chip keeps the legs moving smoothly while the AI chip listens and talks. On Buddy and Scout, a switch picks the AI chip or a Raspberry Pi Zero as the "big brain"; switch to the Pi and the AI chip powers off, so nothing is recorded.
+- **Why two chips?** The motion chip keeps the legs moving smoothly while the AI chip listens and talks. Turn the AI chip off and nothing is recorded.
 
 **Activities:**
 - Project 1.1 **Parts Map**: find each part on your robot and label a diagram with sense, think or act.
