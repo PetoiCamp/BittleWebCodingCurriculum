@@ -122,13 +122,13 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 |---|---|
 | 6 weeks | 1, 2, 3, 4, 5, 9 |
 | 8 weeks | 1, 2, 3, 4, 5, 7, 8, 9 |
-| 12 weeks | All, including 6 (needs Scout or the AI vision module); longer units take 2 weeks |
+| 12 weeks | All, including 6 (needs Scout); longer units take 2 weeks |
 
 ## What changes from the Bittle X course
 
 - **Kept and adapted:** setup, intro to robot dogs, first tricks, joints and loops, obstacle course, final projects.
 - **Replaced:** Skill Composer becomes Learn & Replay (record moves by hand).
-- **Moved to an optional unit:** the sensor lessons (PIR, touch, light, IR, gesture). Buddy has no sensor board.
+- **Moved to an optional Scout unit:** the light, distance and gesture lessons, plus a new sound project. Buddy has no sensor module. The PIR and touch lessons are dropped.
 - **New:** Pose2Paw, voice AI, simulation.
 - **Head lessons:** Scout only, using its radar head (Buddy has one joint per leg and no head).
 
