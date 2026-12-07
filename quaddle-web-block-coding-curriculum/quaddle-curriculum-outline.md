@@ -44,6 +44,7 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 - Build Quaddle: the body snaps together and 4 screws hold the legs; no soldering.
 - Parts: the motion chip (moves the legs), the AI chip (voice), one face screen, four servos (one joint per leg).
 - Set up: update the firmware, connect to Web Coding Blocks by USB or Bluetooth, troubleshoot.
+- First win (5 minutes): teach Quaddle a wave by moving its leg by hand, then replay it. Unit 5 goes deeper.
 - What physical AI is: a robot that **senses** (camera, microphone, gyroscope, touch), **thinks** (a program or an AI model) and **acts** (its motors). Quaddle does all three.
 - Go further: compare Quaddle (one joint per leg) with Bittle X (two joints per leg). What can each do?
 
@@ -65,16 +66,7 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 - Project 3.3 (radar head: Scout, or Builder Plus with a radar head) **Radar Head Scan**: turn the radar head with loops, like a lookout (adapted from Bittle X Project 4.1).
 - Go further: time each built-in move over 1 meter and graph the results.
 
-### Unit 4: Learn & Replay, Puppeteering (new; replaces Bittle X Topic 4.5 Skill Composer) · Act
-
-- Hold Quaddle, move its legs by hand, and it records the move; tap to replay.
-- Why it works: the servos report their position, so the robot can "feel" where its legs are.
-- Project 4.1 **Teach a Trick**: record a wave, a bow and a stretch.
-- Project 4.2 **Puppet Show**: groups record moves, then perform a short story.
-- Go further: record a move, then rebuild the same move with joint blocks. Which is faster to make? Which is more exact?
-- Go further: open a recorded move in Skill Composer (Petoi Desktop App) and edit it step by step. Nauči Kod's students started with Skill Composer to see "how motion works step by step".
-
-### Unit 5: How Four Legs Work Together, with Pose2Paw (new) · Sense, Act
+### Unit 4: How Four Legs Work Together, with Pose2Paw (new) · Sense, Act
 
 **Goal:** students understand the gait mechanism of a quadruped: how it coordinates four legs to move without falling over. They feel it with their own bodies through Pose2Paw, then explain it.
 
@@ -93,11 +85,20 @@ Uses Petoi's [Pose2Paw](https://github.com/PetoiCamp/Pose2Paw) app: a webcam tra
 
 **Activities:**
 - Warm-up, no robot: groups of four students, each one is a leg. Act out a walk, a trot and a bound to a clapped beat. Who's on the ground at each beat?
-- Project 5.1 **Magic Fingers**: learn the controls. Index fingers move the front legs, middle fingers the back legs. (How Pose2Paw senses you: the camera finds your joints and draws a skeleton, on the computer, with no video sent anywhere.)
-- Project 5.2 **Find the Gait**: make Quaddle walk, trot and bound by moving in the right rhythm. Fill in a gait chart: which legs were on the ground at each beat?
-- Project 5.3 **Why Did It Fall?**: break the pattern on purpose, such as lifting both left legs together. What happens? Use the support triangle to explain it.
+- Project 4.1 **Magic Fingers**: learn the controls. Index fingers move the front legs, middle fingers the back legs. (How Pose2Paw senses you: the camera finds your joints and draws a skeleton, on the computer, with no video sent anywhere.)
+- Project 4.2 **Find the Gait**: make Quaddle walk, trot and bound by moving in the right rhythm. Fill in a gait chart: which legs were on the ground at each beat?
+- Project 4.3 **Why Did It Fall?**: break the pattern on purpose, such as lifting both left legs together. What happens? Use the support triangle to explain it.
 - Go further: rebuild one gait in Web Coding Blocks with the joint blocks and loops from Unit 3, using your gait chart as the plan. Pose2Paw and Web Coding Blocks are separate apps, so disconnect Pose2Paw from the robot first. Then measure how far each gait goes in 10 seconds and explain the speed vs stability trade-off.
 - Extra: race two robots with two players, or try Body Follow, where Quaddle's eyes follow you and it steps toward you.
+
+### Unit 5: Learn & Replay, Puppeteering (new; replaces Bittle X Topic 4.5 Skill Composer) · Act
+
+- Hold Quaddle, move its legs by hand, and it records the move; tap to replay.
+- Why it works: the servos report their position, so the robot can "feel" where its legs are.
+- Project 5.1 **Teach a Trick**: record a wave, a bow and a stretch.
+- Project 5.2 **Puppet Show**: groups record moves, then perform a short story.
+- Go further: record a move, then rebuild the same move with joint blocks. Which is faster to make? Which is more exact?
+- Go further: open a recorded move in Skill Composer (Petoi Desktop App) and edit it step by step. Nauči Kod's students started with Skill Composer to see "how motion works step by step".
 
 ### Unit 6: Talk to Quaddle, Voice AI (new) · Sense, Think, Act
 
@@ -109,7 +110,7 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 - Project 6.2 **Robot Rules**: what should a robot do when it doesn't understand? Write the class rules.
 - AI literacy: AI can be wrong; what the robot hears, and where it goes; turn off the AI core and nothing is recorded.
 - Project 6.3 **AI Composer**: the teacher asks an AI chatbot for a melody in Petoi's number format, and the class plays it on Quaddle. Does it sound right? Fix the wrong notes by ear: AI output needs checking.
-- Go further: plan a voice command for a move you recorded in Unit 4.
+- Go further: plan a voice command for a move you recorded in Unit 5.
 - Go further: run AI on your own device with Petoi's [opencat-gemma](https://github.com/PetoiCamp/opencat-gemma), which runs Google Gemma on a phone or laptop and controls Quaddle with nothing sent to the cloud. Compare it with cloud AI: which is faster? Which keeps your voice private?
 
 ### Unit 7: Sensors and AI Vision (adapted from Bittle X Topics 5–9) · Sense, Think
@@ -158,7 +159,7 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 
 | Path | Units |
 |---|---|
-| 6 weeks | 1, 2, 3, 4, 7 (built-in sensors), 9 |
+| 6 weeks | 1, 2, 3, 5, 7 (built-in sensors), 9 (Unit 4 needs webcam laptops, so the short path skips it) |
 | 8 weeks | 1, 2, 3, 4, 5, 6, 7 (built-in sensors), 9; Unit 8's simulator as homework |
 | 12 weeks | All units, including the AI vision module and radar head projects; longer units take 2 weeks |
 
@@ -174,4 +175,4 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 
 1. **Datawhale permission (Petoi):** their tutorial is CC BY-NC-SA 4.0. Petoi will ask Datawhale before translating parts. Translations credit Datawhale and keep the same license.
 2. **AI vision module product page:** its compatibility list names Bittle X, Bittle X+Arm and Nybble Q, not Quaddle. Add Quaddle (Builder Plus, Buddy and Scout) before the curriculum links to it.
-3. **Write the lessons:** start with Units 1–4 (they reuse the most Bittle X material), then Pose2Paw and sensors.
+3. **Write the lessons:** start with Units 1–3 and 5 (they reuse the most Bittle X material), then Pose2Paw (Unit 4) and sensors.
