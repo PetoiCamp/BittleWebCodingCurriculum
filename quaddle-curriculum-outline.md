@@ -9,7 +9,7 @@
 | Question | Decision |
 |---|---|
 | Baseline robot | **Quaddle Buddy**: Learn & Replay, voice AI, a PIR motion sensor and touch buttons on the back of the cover |
-| Sensors | Core: Buddy's PIR and back touch buttons. Add-on: the **Petoi AI vision module** ($39), which works on Buddy and Scout. Optional: **Quaddle Scout**'s sensor module (light, distance, gesture, sound) and radar head (a fifth servo that turns the head) |
+| Sensors | Core: Buddy's PIR and back touch buttons. Add-on: the **Petoi AI vision module** ($39), which works on Buddy and Scout. Optional: the radar head, on **Quaddle Scout** or on Builder Plus with a radar head (Builder Plus + radar head = Scout without AI). It carries the sensor module (light, distance, gesture, loudness) and turns the head (a fifth servo that turns the head) |
 | Length | **Modular units**, with suggested 6-, 8- and 12-week paths |
 | Grades | **One path**; each lesson ends with a "Go further" challenge for grades 6–8 |
 | Coding tool | **Petoi Web Coding Blocks** only (code.petoi.com, runs on Chromebooks) |
@@ -31,7 +31,7 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 ### Unit 0: Teacher's Guide (for educators)
 
 - What Quaddle is: a robot dog kit students build themselves, programmed with blocks.
-- The three models and what each can do in this course: Builder Plus (Learn & Replay, PIR sensor and gyroscope, no AI module), Buddy and Scout. A Builder Plus classroom can run Units 1–5, 8 and 9 and the PIR lesson; voice AI needs Buddy or Scout. (Not yet confirmed for Builder Plus: the back touch buttons and the AI vision module.)
+- The three models and what each can do in this course: Builder Plus (Learn & Replay, PIR sensor and gyroscope, no AI module), Buddy and Scout. A Builder Plus classroom can run Units 1–5, 8 and 9 and the PIR lesson; with a radar head added (Builder Plus + radar head = Scout without AI), it can also run the radar head and sensor module projects. Voice AI needs Buddy or Scout. (Not yet confirmed for Builder Plus: the back touch buttons and the AI vision module.)
 - Classroom setup: computers (Chromebook notes), charging, storage, groups of 2–3 students.
 - Student privacy: turning off the AI core with its hardware switch disables all recording; Pose2Paw processes video on the computer and never sends it anywhere.
 - Pose2Paw setup: host it on a school server or run it on a Mac, Windows or Linux computer (localhost). It needs Chrome and a webcam.
@@ -61,7 +61,7 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 - Project 3.0 **Moves Quaddle Can Do**: walk, strafe sideways, spin in place and glide on its toe wheels. Which one is fastest? Which needs the most room?
 - Project 3.1 **Joint Loops**: move each leg with loops.
 - Project 3.2 **Obstacle Course**: walk and turn around objects.
-- Project 3.3 (Scout) **Radar Head Scan**: turn the radar head with loops, like a lookout (adapted from Bittle X Project 4.1).
+- Project 3.3 (radar head: Scout, or Builder Plus with a radar head) **Radar Head Scan**: turn the radar head with loops, like a lookout (adapted from Bittle X Project 4.1).
 - Go further: time each gait over 1 meter and graph the results.
 
 ### Unit 4: Learn & Replay, Puppeteering (new; replaces Bittle X Topic 4.5 Skill Composer) · Act
@@ -107,7 +107,7 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 - Project 7.5 **Object Spotter**: a different trick for each object it recognizes, such as a cup, a ball or a book.
 - Go further: train a model that tells two colors or toys apart, then make Quaddle react differently to each. It's a simpler version of a project by Nauči Kod's students (ages 14–18), who trained a vision model, soldered a camera board to Bittle and had it sort blue and yellow objects ([r/Petoi post](https://www.reddit.com/r/Petoi/comments/1vrxz29/from_our_first_bittle_v2_classroom_session_to_a/)).
 
-**Scout's sensor module and radar head (optional, Scout only):** the sensor module sits on the radar head, so the head can turn toward what it senses.
+**Radar head and sensor module (optional: Scout, or Builder Plus with a radar head):** the sensor module sits on the radar head, so the head can turn toward what it senses.
 - Project 7.6 **Follow the Light**: the head turns toward a flashlight (Bittle X Topic 7).
 - Project 7.7 **Personal Space**: back away when something gets too close (Bittle X Topic 8).
 - Project 7.8 **Bark Patrol**: react to hand gestures (Bittle X Topic 9).
@@ -142,15 +142,15 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 |---|---|
 | 6 weeks | 1, 2, 3, 4, 7 (built-in sensors), 9 |
 | 8 weeks | 1, 2, 3, 4, 5, 6, 7 (built-in sensors), 9; Unit 8's simulator as homework |
-| 12 weeks | All units, including the AI vision module and Scout projects; longer units take 2 weeks |
+| 12 weeks | All units, including the AI vision module and radar head projects; longer units take 2 weeks |
 
 ## What changes from the Bittle X course
 
 - **Kept and adapted:** setup, intro to robot dogs, first tricks, joints and loops, obstacle course, final projects.
 - **Replaced:** Skill Composer becomes Learn & Replay (record moves by hand).
-- **Sensors:** PIR and touch stay core lessons on Buddy. Light, distance and gesture move to optional Scout projects, plus a new sound project. The AI vision module adds new projects.
+- **Sensors:** PIR and touch stay core lessons on Buddy. Light, distance and gesture move to optional radar head projects (Scout, or Builder Plus with a radar head), plus a new loudness project. The AI vision module adds new projects.
 - **New:** Pose2Paw, voice AI, simulation.
-- **Head lessons:** Scout only, using its radar head (Buddy has one joint per leg and no head).
+- **Head lessons:** need the radar head, on Scout or Builder Plus (Buddy has one joint per leg and no head).
 
 ## Next steps
 
