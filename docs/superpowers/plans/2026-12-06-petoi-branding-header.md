@@ -11,7 +11,8 @@
 **Decisions:**
 - Logo = the Petoi cat-head mark from `PetoiWebCoding/assets/logo.svg` (same mark Petoi's web coding app uses), plus the word "Petoi".
 - Logo is embedded as a base64 `data:` URI in the middleware: no path problems for pages at different depths or behind the `/bittle-x/` rewrite, and the SVG's own `.cls-*` styles stay isolated inside the `<img>`.
-- Header styles are inline and set `white-space: normal`, because the Notion export sets `body { white-space: pre-wrap }`. The injected HTML has no whitespace between tags.
+- Header CSS goes in a `<style>` block appended to `<head>` (alongside GA), scoped to `#petoi-brand-header`. It sets `white-space: normal` (Notion sets `body { white-space: pre-wrap }`) and Notion's sans-serif font stack (Notion only sets the font on `.page-body`, so the header otherwise renders in Times — found in preview). The injected HTML has no whitespace between tags.
+- Narrow screens (found in preview): `flex-wrap: wrap`, and `@media (max-width: 940px)` adds 1em side padding so links don't run off the edge.
 - Links: logo + "Petoi" → https://www.petoi.com, "Learning Center" → https://learning.petoi.com, "Petoi.com" → https://www.petoi.com. External links open in the same tab (no tracking params).
 
 ---
@@ -21,9 +22,8 @@
 **Files:**
 - Modify: `bittle-x-web-block-coding-curriculum/functions/_middleware.js`
 
-- [ ] Add `const PETOI_LOGO = "data:image/svg+xml;base64,<base64 of logo.svg>"` and a `HEADER` HTML string:
-  `<header id="petoi-brand-header" style="display:flex;align-items:center;justify-content:space-between;gap:1em;padding:0 0 .75em;margin-bottom:1.5em;border-bottom:1px solid rgba(55,53,47,.09);white-space:normal;font-size:.95rem"><a href="https://www.petoi.com" style="display:flex;align-items:center;gap:.5em;text-decoration:none;font-weight:700;font-size:1.25rem"><img src="${PETOI_LOGO}" alt="Petoi" width="36" height="31">Petoi</a><nav style="display:flex;gap:1.25em"><a href="https://learning.petoi.com">Learning Center</a><a href="https://www.petoi.com">Petoi.com</a></nav></header>`
-- [ ] Add `.on("body", { element(el) { el.prepend(HEADER, { html: true }); } })` to the existing rewriter chain.
+- [ ] Add `PETOI_LOGO` (base64 `data:` URI of logo.svg), `HEADER_CSS` (`<style>` scoped to `#petoi-brand-header`, incl. font stack, `white-space:normal`, `flex-wrap:wrap`, and the 940px media query), and `HEADER` (`<header id="petoi-brand-header"><a class="petoi-brand" href="https://www.petoi.com"><img src="${PETOI_LOGO}" alt="Petoi" width="36" height="31">Petoi</a><nav><a href="https://learning.petoi.com">Learning Center</a><a href="https://www.petoi.com">Petoi.com</a></nav></header>`).
+- [ ] Append `HEADER_CSS` in the existing `head` handler; add `.on("body", { element(el) { el.prepend(HEADER, { html: true }); } })`.
 
 ### Task 2: Verify through the real consumer (Cloudflare Pages runtime)
 
