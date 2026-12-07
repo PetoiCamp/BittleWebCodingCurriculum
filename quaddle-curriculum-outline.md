@@ -8,8 +8,8 @@
 
 | Question | Decision |
 |---|---|
-| Baseline robot | **Quaddle Buddy**: Learn & Replay and voice AI, no sensor board |
-| Sensors | Optional unit for **Quaddle Scout**: its sensor module (light, distance, gesture, sound), its radar head (a fifth servo that turns the head), and the **Petoi AI vision module**, which swaps in for the sensor module |
+| Baseline robot | **Quaddle Buddy**: Learn & Replay, voice AI, a PIR motion sensor and touch buttons on the back of the cover |
+| Sensors | Core: Buddy's PIR and back touch buttons. Add-on: the **Petoi AI vision module** ($39), which works on Buddy and Scout. Optional: **Quaddle Scout**'s sensor module (light, distance, gesture, sound) and radar head (a fifth servo that turns the head) |
 | Length | **Modular units**, with suggested 6-, 8- and 12-week paths |
 | Grades | **One path**; each lesson ends with a "Go further" challenge for grades 6–8 |
 | Coding tool | **Petoi Web Coding Blocks** only (code.petoi.com, runs on Chromebooks) |
@@ -17,7 +17,7 @@
 | Pose2Paw | Schools host it themselves or run it on localhost |
 | Simulation | Petoi's **Quaddle Simulator** ([petoi.com/pages/quaddle-robot-dog-simulator](https://www.petoi.com/pages/quaddle-robot-dog-simulator)): control mode for everyone, coding mode for grades 6–8. Plus parts of Datawhale's *Dive into Embodied AI* (supported by the AMD University Program), translated by Petoi |
 | Where it lives | This site, at `/quaddle`, built the same way as the Bittle X pages |
-| Standards | Same as the Bittle X course: California CS standards, grades 3–5 and 6–8 (assumed; confirm) |
+| Standards | Same as the Bittle X course: California CS standards, grades 3–5 and 6–8 |
 
 ## Lesson format (same as Bittle X)
 
@@ -78,17 +78,22 @@ Uses Petoi's [Pose2Paw](https://github.com/PetoiCamp/Pose2Paw) app: a webcam tra
 - Project 5.3 **Follow Me**: Body Follow mode; Quaddle's eyes follow you and it steps toward you.
 - Go further: race two robots with two players. What rhythm wins? Why?
 
-### Unit 6 (optional, Scout): Sensors and AI Vision (adapted from Bittle X Topics 5–9)
+### Unit 6: Sensors and AI Vision (adapted from Bittle X Topics 5–9)
 
-Scout's sensor module sits on its radar head, so the head can turn toward what it senses.
+**Buddy's built-in sensors (core):**
+- Project 6.1 **Sleepy Guard**: sleep until the PIR sensor sees motion, then wake and bark (Bittle X Topic 5).
+- Project 6.2 **Pet Me**: react to the touch buttons on the back of the cover, happy for a pat, grumpy for a poke (adapted from Bittle X Topic 6).
 
-- Project 6.1 **Follow the Light**: the head turns toward a flashlight (Bittle X Topic 7).
-- Project 6.2 **Personal Space**: back away when something gets too close (Bittle X Topic 8).
-- Project 6.3 **Bark Patrol**: react to hand gestures (Bittle X Topic 9).
-- Project 6.4 **Clap Command**: react to a clap or a sound.
-- Petoi AI vision module: swap it in for the sensor module, and the camera follows what it sees.
-  - Project 6.5 **I See You**: the head tracks a person moving left and right.
-- Go further: a simple "sort by color" project inspired by a real classroom, where students trained a vision model and Bittle picked and sorted objects ([r/Petoi post](https://www.reddit.com/r/Petoi/comments/1vrxz29/from_our_first_bittle_v2_classroom_session_to_a/)).
+**Petoi AI vision module (add-on, Buddy or Scout):** an AI camera that recognizes people, human and animal faces, postures, gestures and 80 kinds of objects. Students can also train their own model in the browser with SenseCraft AI.
+- Project 6.3 **I See You**: Quaddle reacts when it sees a person or a face.
+- Project 6.4 **Object Spotter**: a different trick for each object it recognizes, such as a cup, a ball or a book.
+- Go further: train a model that tells two colors or toys apart, then make Quaddle react differently to each. It's inspired by a real classroom where students trained a vision model and Bittle sorted objects ([r/Petoi post](https://www.reddit.com/r/Petoi/comments/1vrxz29/from_our_first_bittle_v2_classroom_session_to_a/)).
+
+**Scout's sensor module and radar head (optional, Scout only):** the sensor module sits on the radar head, so the head can turn toward what it senses.
+- Project 6.5 **Follow the Light**: the head turns toward a flashlight (Bittle X Topic 7).
+- Project 6.6 **Personal Space**: back away when something gets too close (Bittle X Topic 8).
+- Project 6.7 **Bark Patrol**: react to hand gestures (Bittle X Topic 9).
+- Project 6.8 **Clap Command**: react to a clap or a sound.
 
 ### Unit 7: Talk to Quaddle, Voice AI (new)
 
@@ -120,20 +125,20 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 
 | Path | Units |
 |---|---|
-| 6 weeks | 1, 2, 3, 4, 5, 9 |
-| 8 weeks | 1, 2, 3, 4, 5, 7, 8, 9 |
-| 12 weeks | All, including 6 (needs Scout); longer units take 2 weeks |
+| 6 weeks | 1, 2, 3, 4, 6 (built-in sensors), 9 |
+| 8 weeks | 1, 2, 3, 4, 5, 6 (built-in sensors), 7, 9; Unit 8's simulator as homework |
+| 12 weeks | All units, including the AI vision module and Scout projects; longer units take 2 weeks |
 
 ## What changes from the Bittle X course
 
 - **Kept and adapted:** setup, intro to robot dogs, first tricks, joints and loops, obstacle course, final projects.
 - **Replaced:** Skill Composer becomes Learn & Replay (record moves by hand).
-- **Moved to an optional Scout unit:** the light, distance and gesture lessons, plus a new sound project. Buddy has no sensor module. The PIR and touch lessons are dropped.
+- **Sensors:** PIR and touch stay core lessons on Buddy. Light, distance and gesture move to optional Scout projects, plus a new sound project. The AI vision module adds new projects.
 - **New:** Pose2Paw, voice AI, simulation.
 - **Head lessons:** Scout only, using its radar head (Buddy has one joint per leg and no head).
 
-## Open questions for Kai
+## Next steps
 
-1. **Petoi AI vision module:** this repo shows it swapping in for Scout's sensor module and following a person left and right (`QuaddleKS/kickstarter/video/sensor-accessory-ad-scripts.md`; Seeed makes it). It doesn't say whether it also fits Buddy, or what it recognizes besides people. Project 6.5 assumes person tracking only.
-2. **Translating Datawhale's tutorial:** it's licensed CC BY-NC-SA 4.0. Translated parts must credit Datawhale, stay non-commercial, and be shared under the same license. A free curriculum page probably fits, but because Petoi sells the robot, asking Datawhale first would be safer. They already feature Quaddle, so it's a natural ask.
-3. **Standards:** reuse the California CS standards (grades 3–5 and 6–8) from the Bittle X course?
+1. **Datawhale permission (Petoi):** their tutorial is CC BY-NC-SA 4.0. Petoi will ask Datawhale before translating parts. Translations credit Datawhale and keep the same license.
+2. **AI vision module product page:** its compatibility list names Bittle X, Bittle X+Arm and Nybble Q, not Quaddle. Add Quaddle Buddy and Scout before the curriculum links to it.
+3. **Write the lessons:** start with Units 1–4 (they reuse the most Bittle X material), then Pose2Paw and sensors.
