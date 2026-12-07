@@ -65,7 +65,7 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 - Project 3.0 **Moves Quaddle Can Do**: walk, strafe sideways, spin in place and glide on its toe wheels. Which one is fastest? Which needs the most room?
 - Project 3.1 **Joint Loops**: move each leg with loops.
 - Project 3.2 **Obstacle Course**: walk and turn around objects.
-- At home: drive the virtual Quaddle through a route with W A S D, then try a joint command such as `m0 -30 0 30` and see which leg moves.
+- At home: drive the virtual Quaddle through a route with W A S D, then try the simulator page's example joint command, `m0 -30 0 30`, and see what moves.
 - Project 3.3 (radar head: Scout, or Builder Plus with a radar head) **Radar Head Scan**: turn the radar head with loops, like a lookout (adapted from Bittle X Project 4.1).
 - Go further: time each built-in move over 1 meter and graph the results.
 
