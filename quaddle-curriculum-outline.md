@@ -9,7 +9,7 @@
 | Question | Decision |
 |---|---|
 | Baseline robot | **Quaddle Buddy**: Learn & Replay, voice AI, a PIR motion sensor, a gyroscope and touch buttons on the back of the cover |
-| Sensors | Core, on every model: the PIR sensor, the gyroscope and the touch buttons on the back of the cover. Add-on: the **Petoi AI vision module** ($39), which works on Buddy and Scout. Optional: the radar head, on **Quaddle Scout** or on Builder Plus with a radar head (Builder Plus + radar head = Scout without AI). It carries the sensor module (light, distance, gesture, loudness) and is turned by a fifth servo |
+| Sensors | Core, on every model: the PIR sensor, the gyroscope and the touch buttons on the back of the cover. Add-on: the **Petoi AI vision module** ($39), which works on every model. Optional: the radar head, on **Quaddle Scout** or on Builder Plus with a radar head (Builder Plus + radar head = Scout without AI). It carries the sensor module (light, distance, gesture, loudness) and is turned by a fifth servo |
 | Length | **Modular units**, with suggested 6-, 8- and 12-week paths |
 | Grades | **One path**; each lesson ends with a "Go further" challenge for grades 6–8 |
 | Coding tool | **Petoi Web Coding Blocks** only (code.petoi.com, runs on Chromebooks) |
@@ -31,7 +31,7 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 ### Unit 0: Teacher's Guide (for educators)
 
 - What Quaddle is: a robot dog kit students build themselves, programmed with blocks.
-- The three models and what each can do in this course: Builder Plus (Learn & Replay, PIR sensor and gyroscope, no AI module), Buddy and Scout. A Builder Plus classroom can run Units 1–5, 8 and 9 and Unit 7's built-in sensor lessons (PIR, touch, gyroscope); with a radar head added (Builder Plus + radar head = Scout without AI), it can also run the radar head and sensor module projects. Voice AI needs Buddy or Scout. (Not yet confirmed for Builder Plus: the AI vision module.)
+- The three models and what each can do in this course: Builder Plus (Learn & Replay, PIR sensor and gyroscope, no AI module), Buddy and Scout. A Builder Plus classroom can run Units 1–5, 8 and 9 and Unit 7's built-in sensor lessons (PIR, touch, gyroscope); with a radar head added (Builder Plus + radar head = Scout without AI), it can also run the radar head and sensor module projects. Voice AI needs Buddy or Scout. The AI vision module works on every model, Builder Plus included.
 - Classroom setup: computers (Chromebook notes), charging, storage, groups of 2–3 students.
 - Student privacy: turning off the AI core with its hardware switch disables all recording; Pose2Paw processes video on the computer and never sends it anywhere.
 - Pose2Paw setup: host it on a school server or run it on a Mac, Windows or Linux computer (localhost). It needs Chrome and a webcam.
@@ -109,7 +109,7 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 - Project 7.2 **Pet Me**: react to the touch buttons on the back of the cover, happy for a pat, grumpy for a poke (adapted from Bittle X Topic 6).
 - Project 7.3 **Tip Me Over**: the built-in gyroscope senses when Quaddle tilts or falls; watch it recover. Try the same thing with RECOVER in the simulator (Unit 8).
 
-**Petoi AI vision module (add-on, Buddy or Scout):** an AI camera that recognizes people, human and animal faces, postures, gestures and 80 kinds of objects. Students can also train their own model in the browser with SenseCraft AI.
+**Petoi AI vision module (add-on, every model):** an AI camera that recognizes people, human and animal faces, postures, gestures and 80 kinds of objects. Students can also train their own model in the browser with SenseCraft AI.
 - Project 7.4 **I See You**: Quaddle reacts when it sees a person or a face.
 - Project 7.5 **Object Spotter**: a different trick for each object it recognizes, such as a cup, a ball or a book.
 - Go further: train a model that tells two colors or toys apart, then make Quaddle react differently to each. It's a simpler version of a project by Nauči Kod's students (ages 14–18), who trained a vision model, soldered a camera board to Bittle and had it sort blue and yellow objects ([r/Petoi post](https://www.reddit.com/r/Petoi/comments/1vrxz29/from_our_first_bittle_v2_classroom_session_to_a/)).
@@ -162,5 +162,5 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 ## Next steps
 
 1. **Datawhale permission (Petoi):** their tutorial is CC BY-NC-SA 4.0. Petoi will ask Datawhale before translating parts. Translations credit Datawhale and keep the same license.
-2. **AI vision module product page:** its compatibility list names Bittle X, Bittle X+Arm and Nybble Q, not Quaddle. Add Quaddle Buddy and Scout before the curriculum links to it.
+2. **AI vision module product page:** its compatibility list names Bittle X, Bittle X+Arm and Nybble Q, not Quaddle. Add Quaddle (Builder Plus, Buddy and Scout) before the curriculum links to it.
 3. **Write the lessons:** start with Units 1–4 (they reuse the most Bittle X material), then Pose2Paw and sensors.
