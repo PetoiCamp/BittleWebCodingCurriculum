@@ -30,7 +30,7 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 ### Unit 0: Teacher's Guide (for educators)
 
 - What Quaddle is: a robot dog kit students build themselves, programmed with blocks.
-- The three models and what each can do in this course: Builder, Buddy, Scout.
+- The three models and what each can do in this course: Builder Plus (Learn & Replay, PIR sensor and gyroscope, no AI module), Buddy and Scout. A Builder Plus classroom can run Units 1–5, 8 and 9 and the PIR lesson; voice AI needs Buddy or Scout. (Not yet confirmed for Builder Plus: the back touch buttons and the AI vision module.)
 - Classroom setup: computers (Chromebook notes), charging, storage, groups of 2–3 students.
 - Student privacy: turning off the AI core with its hardware switch disables all recording; Pose2Paw processes video on the computer and never sends it anywhere.
 - Pose2Paw setup: host it on a school server or run it on a Mac, Windows or Linux computer (localhost). It needs Chrome and a webcam.
