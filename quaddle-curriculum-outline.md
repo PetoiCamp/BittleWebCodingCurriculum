@@ -86,7 +86,7 @@ Uses Petoi's [Pose2Paw](https://github.com/PetoiCamp/Pose2Paw) app: a webcam tra
 - How Pose2Paw senses you: the camera finds your joints and draws a skeleton (computer vision), all on the computer, with no video sent anywhere.
 - Project 5.1 **Magic Fingers**: learn the controls. Index fingers move the front legs, middle fingers the back legs.
 - Project 5.2 **Find the Gait**: make Quaddle walk, trot and bound by moving in the right rhythm. Fill in a gait chart: which legs moved together, and in what order?
-- Project 5.3 **Code the Gait**: rebuild the gait you found in Web Coding Blocks with the joint blocks and loops from Unit 3. Disconnect Pose2Paw from the robot first; the two apps can't share the connection (to confirm).
+- Project 5.3 **Code the Gait**: rebuild the gait you found in Web Coding Blocks with the joint blocks and loops from Unit 3. Pose2Paw and Web Coding Blocks are separate apps that don't connect to each other, so disconnect Pose2Paw from the robot before connecting Web Coding Blocks.
 - Go further: measure how far each gait goes in 10 seconds, by body and by code. Change the angles and timing in your code to make it faster. Which gait is fastest? Which is most stable? Why?
 - Extra: race two robots with two players, or try Body Follow, where Quaddle's eyes follow you and it steps toward you.
 
