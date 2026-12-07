@@ -56,17 +56,16 @@ What You'll Learn → Video → Thinking About the Task → Initial Setup → Le
 | Sense | AI vision module (add-on) | A camera that recognizes people, faces and objects | All |
 | Think | Motion chip (ESP32-S3) | Runs Quaddle's main program (OpenCat): reads the sensors, runs your code, and tells the servos where to go | All |
 | Think | AI chip (ESP32-S3) | Listens and talks, connects to an AI service over Wi-Fi, and sends commands to the motion chip | Buddy, Scout |
-| Act | Four leg servos | Small motors, one per leg, each turning the shoulder and knee together. They also report their position, which is how Learn & Replay works | All |
+| Act | Four leg servos | Small motors, one per leg (one joint each). They also report their position, which is how Learn & Replay works | All |
 | Act | Fifth servo | Turns the radar head | Scout, or Builder Plus with a radar head |
-| Act | Face screen | Shows Quaddle's face and moods | To confirm per model |
+| Act | Face screen | Shows Quaddle's face and moods | All |
 | Act | Buzzer | Plays beeps and melodies | All |
-| Act | Toe wheels | Let Quaddle glide | All |
-| Power | Battery | Swappable, charges by USB-C | All |
+| Power | Battery | Swappable, charges by USB-C (about 1.5 hours of play, 1 hour on Scout) | All |
 
 **How the parts work together** (follow one message through the robot):
 - **Pat its back:** touch button (sense) → motion chip decides "happy!" (think) → face screen smiles, buzzer plays a tune, legs wiggle (act).
 - **Say "shake hands":** microphone (sense) → AI chip and the AI service understand you (think) → the AI chip sends a command over a wire to the motion chip → servos move the leg (act).
-- **Why two chips?** The motion chip keeps the legs moving smoothly while the AI chip listens and talks. One switch picks the AI chip or a Raspberry Pi Zero as the "big brain"; turn the AI chip off and nothing is recorded.
+- **Why two chips?** The motion chip keeps the legs moving smoothly while the AI chip listens and talks. On Buddy and Scout, a switch picks the AI chip or a Raspberry Pi Zero as the "big brain"; switch to the Pi and the AI chip powers off, so nothing is recorded.
 
 **Activities:**
 - Project 1.1 **Parts Map**: find each part on your robot and label a diagram with sense, think or act.
