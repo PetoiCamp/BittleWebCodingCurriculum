@@ -83,35 +83,35 @@ Uses Petoi's [Pose2Paw](https://github.com/PetoiCamp/Pose2Paw) app: a webcam tra
 - Project 5.3 **Follow Me**: Body Follow mode; Quaddle's eyes follow you and it steps toward you.
 - Go further: race two robots with two players. What rhythm wins? Why?
 
-### Unit 6: Sensors and AI Vision (adapted from Bittle X Topics 5–9) · Sense, Think
-
-**Buddy's built-in sensors (core):**
-- Project 6.1 **Sleepy Guard**: sleep until the PIR sensor sees motion, then wake and bark (Bittle X Topic 5).
-- Project 6.2 **Pet Me**: react to the touch buttons on the back of the cover, happy for a pat, grumpy for a poke (adapted from Bittle X Topic 6).
-- Project 6.3 **Tip Me Over**: the built-in gyroscope senses when Quaddle tilts or falls; watch it recover. Try the same thing with RECOVER in the simulator (Unit 8).
-
-**Petoi AI vision module (add-on, Buddy or Scout):** an AI camera that recognizes people, human and animal faces, postures, gestures and 80 kinds of objects. Students can also train their own model in the browser with SenseCraft AI.
-- Project 6.4 **I See You**: Quaddle reacts when it sees a person or a face.
-- Project 6.5 **Object Spotter**: a different trick for each object it recognizes, such as a cup, a ball or a book.
-- Go further: train a model that tells two colors or toys apart, then make Quaddle react differently to each. It's a simpler version of a project by Nauči Kod's students (ages 14–18), who trained a vision model, soldered a camera board to Bittle and had it sort blue and yellow objects ([r/Petoi post](https://www.reddit.com/r/Petoi/comments/1vrxz29/from_our_first_bittle_v2_classroom_session_to_a/)).
-
-**Scout's sensor module and radar head (optional, Scout only):** the sensor module sits on the radar head, so the head can turn toward what it senses.
-- Project 6.6 **Follow the Light**: the head turns toward a flashlight (Bittle X Topic 7).
-- Project 6.7 **Personal Space**: back away when something gets too close (Bittle X Topic 8).
-- Project 6.8 **Bark Patrol**: react to hand gestures (Bittle X Topic 9).
-- Project 6.9 **Too Loud!**: react when the room gets loud, like a clap or a shout (the sound sensor measures loudness only, not words).
-
-### Unit 7: Talk to Quaddle, Voice AI (new) · Sense, Think, Act
+### Unit 6: Talk to Quaddle, Voice AI (new) · Sense, Think, Act
 
 Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 
 - How a voice assistant works: wake word → speech to text → the AI's reply → the robot's action.
 - Give Quaddle a personality on its web settings page.
-- Project 7.1 **Ask and Move**: ask Quaddle to do a trick, and watch it pick the right skill.
-- Project 7.2 **Robot Rules**: what should a robot do when it doesn't understand? Write the class rules.
+- Project 6.1 **Ask and Move**: ask Quaddle to do a trick, and watch it pick the right skill.
+- Project 6.2 **Robot Rules**: what should a robot do when it doesn't understand? Write the class rules.
 - AI literacy: AI can be wrong; what the robot hears, and where it goes; turn off the AI core and nothing is recorded.
 - Go further: plan a voice command for a move you recorded in Unit 4.
 - Go further: run AI on your own device with Petoi's [opencat-gemma](https://github.com/PetoiCamp/opencat-gemma), which runs Google Gemma on a phone or laptop and controls Quaddle with nothing sent to the cloud. Compare it with cloud AI: which is faster? Which keeps your voice private?
+
+### Unit 7: Sensors and AI Vision (adapted from Bittle X Topics 5–9) · Sense, Think
+
+**Buddy's built-in sensors (core):**
+- Project 7.1 **Sleepy Guard**: sleep until the PIR sensor sees motion, then wake and bark (Bittle X Topic 5).
+- Project 7.2 **Pet Me**: react to the touch buttons on the back of the cover, happy for a pat, grumpy for a poke (adapted from Bittle X Topic 6).
+- Project 7.3 **Tip Me Over**: the built-in gyroscope senses when Quaddle tilts or falls; watch it recover. Try the same thing with RECOVER in the simulator (Unit 8).
+
+**Petoi AI vision module (add-on, Buddy or Scout):** an AI camera that recognizes people, human and animal faces, postures, gestures and 80 kinds of objects. Students can also train their own model in the browser with SenseCraft AI.
+- Project 7.4 **I See You**: Quaddle reacts when it sees a person or a face.
+- Project 7.5 **Object Spotter**: a different trick for each object it recognizes, such as a cup, a ball or a book.
+- Go further: train a model that tells two colors or toys apart, then make Quaddle react differently to each. It's a simpler version of a project by Nauči Kod's students (ages 14–18), who trained a vision model, soldered a camera board to Bittle and had it sort blue and yellow objects ([r/Petoi post](https://www.reddit.com/r/Petoi/comments/1vrxz29/from_our_first_bittle_v2_classroom_session_to_a/)).
+
+**Scout's sensor module and radar head (optional, Scout only):** the sensor module sits on the radar head, so the head can turn toward what it senses.
+- Project 7.6 **Follow the Light**: the head turns toward a flashlight (Bittle X Topic 7).
+- Project 7.7 **Personal Space**: back away when something gets too close (Bittle X Topic 8).
+- Project 7.8 **Bark Patrol**: react to hand gestures (Bittle X Topic 9).
+- Project 7.9 **Too Loud!**: react when the room gets loud, like a clap or a shout (the sound sensor measures loudness only, not words).
 
 ### Unit 8: Practice in a Simulator (new) · Think, Act
 
@@ -140,8 +140,8 @@ Setup steps for Tuya and Xiaozhi; the lessons themselves work with either.
 
 | Path | Units |
 |---|---|
-| 6 weeks | 1, 2, 3, 4, 6 (built-in sensors), 9 |
-| 8 weeks | 1, 2, 3, 4, 5, 6 (built-in sensors), 7, 9; Unit 8's simulator as homework |
+| 6 weeks | 1, 2, 3, 4, 7 (built-in sensors), 9 |
+| 8 weeks | 1, 2, 3, 4, 5, 6, 7 (built-in sensors), 9; Unit 8's simulator as homework |
 | 12 weeks | All units, including the AI vision module and Scout projects; longer units take 2 weeks |
 
 ## What changes from the Bittle X course
